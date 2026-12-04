@@ -2,7 +2,7 @@ import {scene} from '../module/common/animation/scene.js';
 import foundations from '../module/foundations/index.js';
 import {curriculum,labs,extraLabs,sections,cases,lessonCatalog} from '../config/module-registry.js';
 import {lessonPage} from '../module/common/layouts/lesson.js';
-import {concepts as mlopsConcepts} from '../module/mlops/concepts/index.js';
+import {concepts as mlopsConcepts} from '../module/mlops/topics/index.js';
 import {conceptPage} from '../module/common/layouts/concept.js';
 import {mountExplainers} from '../module/common/animation/core/player.js';
 let dispose=()=>{};
