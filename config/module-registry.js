@@ -12,3 +12,5 @@ export const modules=[m0,m1,m2,m3,m4,m5,m6,m7,m8,m9];
 export const curriculum=modules.map(m=>m.curriculum);
 const byId=key=>Object.fromEntries(modules.map(m=>[m.curriculum.id,m[key]]));
 export const labs=byId('primary'),extraLabs=byId('additional'),sections=byId('sections'),cases=byId('caseStudy');
+
+export const lessonCatalog=Object.fromEntries(modules.map(m=>[m.curriculum.id,m.lessons||[]]));

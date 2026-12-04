@@ -1,0 +1,3 @@
+export const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const packet=(path,playing,duration=.8)=>playing?'<circle r="5" fill="#fbbf24"><animateMotion dur="'+duration+'s" path="'+escape(path)+'" repeatCount="indefinite"/></circle>':'';
+export const matrix=(values,active=-1)=>'<svg viewBox="0 0 '+(values[0].length*32)+' '+(values.length*32)+'" role="img" aria-label="Matrix">'+values.map((row,i)=>row.map((v,j)=>'<rect x="'+j*32+'" y="'+i*32+'" width="30" height="30" rx="3" fill="'+(i===active?'#a7d8c6':'#dce5ed')+'"/><text x="'+(j*32+15)+'" y="'+(i*32+19)+'" text-anchor="middle" fill="#243447" font-size="11">'+escape(v)+'</text>').join('')).join('')+'</svg>';
