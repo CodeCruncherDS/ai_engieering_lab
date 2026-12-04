@@ -5,3 +5,6 @@ Includes 10 domains, 212 section explanations, 631 concept entries, 13 foundatio
 
 ## Module architecture
 Domain curriculum, lessons, labs and case studies live in `module/<domain>/`. Shared animation, styles and simulation helpers live in `module/common/`. `config/module-registry.js` aggregates modules for `app/index.js`. Run `npm test`; serve the root with a static HTTP server. Vercel remains static. Existing hash URLs are preserved. This migration does not complete remaining lessons or specialized animations.
+
+## Lesson routes
+Each domain has `lessons/<topic>-<ordinal>/content.js` and a lesson index. Dedicated pages use `#<domain>/lesson/<id>`. Existing explanations are migrated without claiming concept-level completeness. Shared SVG primitives are in `module/common/animation/primitives/`. Specialized lesson animations remain pending.
