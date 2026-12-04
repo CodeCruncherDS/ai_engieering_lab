@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "point-in-time",
   "topic": "Feature stores",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Latest available feature value (10,20,30 at minutes 0,30,60; arrival +5; 0 = no match): "+String(v>=65?30:v>=35?20:v>=5?10:0);
+c.sections.splice(1,0,{"title": "Temporal join invariants", "text": "For each label row select a matching entity and the latest feature event at or before prediction time, excluding observations not yet available. Enforce TTL relative to the label timestamp. Resolve equal event timestamps with availability or a deterministic version key. Backfilled data can leak information if its historical event timestamp is used without its creation or availability timestamp. A left join must retain labels with no eligible feature and surface missingness."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://github.com/feast-dev/feast/blob/master/docs/getting-started/concepts/point-in-time-joins.md"];
 export default c;

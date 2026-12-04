@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "transformations",
   "topic": "Feature engineering",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Standardized value: "+String((v-50)/10);
+c.sections.splice(1,0,{"title": "Fitting, inference and edge cases", "text": "Standardization uses a fitted mean and population standard deviation; min-max scaling uses training extrema and may yield values outside the training range for new observations. A constant feature needs a nonzero denominator policy. One-hot encoders require an explicit unknown-category strategy, while target encoding needs out-of-fold statistics. Version transformation state with the model and compare offline versus online features on identical entities and timestamps."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://scikit-learn.org/stable/modules/preprocessing.html"];
 export default c;

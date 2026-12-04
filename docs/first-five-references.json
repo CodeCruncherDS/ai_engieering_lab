@@ -1,0 +1,22 @@
+{
+  "checked": "2026-12-05",
+  "method": "Official documentation search results checked for relevance; not a version-pinned SDK execution audit.",
+  "concepts": {
+    "schema": "https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/schema/",
+    "leakage": "https://scikit-learn.org/stable/common_pitfalls.html",
+    "missing-values": "https://scikit-learn.org/stable/modules/impute.html",
+    "etl": "https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html",
+    "elt": "https://docs.getdbt.com/docs/build/incremental-models-overview",
+    "cdc": "https://debezium.io/documentation/reference/3.3/tutorial.html",
+    "streaming": "https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/event-time/generating_watermarks/",
+    "contracts": "https://bitol-io.github.io/open-data-contract-standard/latest/home/",
+    "dvc": "https://doc.dvc.org/command-reference/add",
+    "snapshots": "https://docs.databricks.com/aws/en/tables/history",
+    "lineage": "https://openlineage.io/docs/spec/object-model/",
+    "transformations": "https://scikit-learn.org/stable/modules/preprocessing.html",
+    "selection": "https://scikit-learn.org/stable/modules/feature_selection.html",
+    "feast": "https://rtd.feast.dev/en/master/feast.html",
+    "online-offline": "https://github.com/feast-dev/feast/blob/master/docs/getting-started/concepts/data-ingestion.md",
+    "point-in-time": "https://github.com/feast-dev/feast/blob/master/docs/getting-started/concepts/point-in-time-joins.md"
+  }
+}

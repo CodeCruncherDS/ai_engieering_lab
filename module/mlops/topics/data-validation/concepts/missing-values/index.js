@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "missing-values",
   "topic": "Data validation",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Readings to impute: "+String(v*100);
+c.sections.splice(1,0,{"title": "Missingness mechanisms and evaluation", "text": "Under MCAR missingness is independent of observed and unobserved values; MAR conditions on observed covariates; MNAR depends on unavailable information. These mechanisms are not identifiable from missingness rate alone. Compare median, mean, constant, iterative and nearest-neighbor imputation using held-out performance and segment error. Retain masks when missingness itself is predictive and available at inference. The simulator uses training-only univariate statistics; multivariate imputation requires a fitted estimator."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://scikit-learn.org/stable/modules/impute.html"];
 export default c;

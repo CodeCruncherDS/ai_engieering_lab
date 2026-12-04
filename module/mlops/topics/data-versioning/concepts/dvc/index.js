@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "dvc",
   "topic": "Data versioning",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Changed MB in a 1000 MB dataset (simplified): "+String(v*10);
+c.sections.splice(1,0,{"title": "Reproducibility and storage", "text": "Separate Git metadata, local content cache and remote artifact storage. Content addressing permits reuse of unchanged objects. Restore both Git revision and associated data, then pin environment dependencies, configuration, random seeds and source queries. Garbage collection may make older revisions unrestorable. The visualizer uses a small deterministic educational fingerprint instead of DVC\u2019s real hashing and directory manifest format; never use it to verify production integrity."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://doc.dvc.org/command-reference/add"];
 export default c;

@@ -1,0 +1,8 @@
+const frame=(title,rows,columns,tone='normal')=>({title,rows,columns,tone});
+const result=(frames,metrics)=>({frames,metrics});
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const corr=(a,b)=>{if(a.length!==b.length||!a.length)throw Error('Equal nonempty vectors required');const x=mean(a),y=mean(b);let n=0,d=0,e=0;for(let i=0;i<a.length;i++){n+=(a[i]-x)*(b[i]-y);d+=(a[i]-x)**2;e+=(b[i]-y)**2}return d&&e?n/Math.sqrt(d*e):0};
+const hash=s=>{let h=2166136261;for(const c of s){h=Math.imul(h^c.charCodeAt(0),16777619)}return (h>>>0).toString(16).padStart(8,'0')};
+export const defaults={"records": [{"id": "A", "amount": 10, "currency": "USD", "ts": 1}, {"id": "A", "amount": 12, "currency": "USD", "ts": 2}, {"id": "B", "amount": 500, "currency": "INR", "ts": 3}], "fx": 83, "fail": false};
+export const visual="grid";
+export function run(p=defaults){const map=new Map(), rejected=[];for(const r of p.records){if(typeof r.amount!=='number'||r.amount<0||!r.id||!['INR','USD'].includes(r.currency)){rejected.push([r.id,'invalid']);continue}const old=map.get(r.id);if(!old||r.ts>=old.ts)map.set(r.id,{...r,amount:r.amount*(r.currency==='USD'?p.fx:1)})}const rows=[...map.values()].map(r=>[r.id,r.amount,r.ts]);return result([frame('Extract',p.records.map(r=>[r.id,r.amount,r.currency,r.ts]),['ID','Amount','Currency','Version']),frame('Transform and deduplicate',rows,['ID','INR','Version']),frame('Transactional load',p.fail?[]:rows,['ID','INR','Version'],p.fail?'reject':'accept')],{rejected:rejected.length,duplicates:p.records.length-rejected.length-rows.length,committed:p.fail?0:rows.length,watermark:p.fail?null:Math.max(0,...rows.map(r=>r[2]))});}

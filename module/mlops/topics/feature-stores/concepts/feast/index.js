@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "feast",
   "topic": "Feature stores",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Staleness violation (15 minute SLA): "+String(v>15?1:0);
+c.sections.splice(1,0,{"title": "Feature service boundaries", "text": "Feature definitions associate entity keys, sources, schemas and temporal semantics. Historical retrieval and online materialization solve different access patterns; upstream jobs still compute most feature values. Version definitions with training code and define fallback for missing keys. The model demonstrates offline history and a latest-per-key online cache; it does not execute the Feast SDK, provision a provider or guarantee real infrastructure TTL behavior."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://rtd.feast.dev/en/master/feast.html"];
 export default c;

@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "schema",
   "topic": "Data validation",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Accepted payments: "+String(10000 - v*100);
+c.sections.splice(1,0,{"title": "Schema evolution and quality gates", "text": "Distinguish row-level predicates from dataset invariants. A valid row may still violate batch uniqueness, referential integrity or freshness. Validate at ingestion and immediately before training; attach contract version, partition identifier and failure reason to the validation report. A reject threshold is a business policy, not a proof of quality. Compare fail-closed for critical identifiers against quarantine-and-continue for noncritical fields. In a distributed pipeline enforce uniqueness across partitions rather than independently per worker."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://docs.greatexpectations.io/docs/reference/learn/data_quality_use_cases/schema/"];
 export default c;

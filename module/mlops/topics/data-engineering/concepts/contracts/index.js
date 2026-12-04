@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "contracts",
   "topic": "Data engineering",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Freshness violation (1 = yes): "+String(v>30?1:0);
+c.sections.splice(1,0,{"title": "Compatibility directions", "text": "Backward compatibility means new readers can handle old data under the chosen encoding; forward compatibility concerns old readers of new data. Adding nullable fields is only safe if reader behavior supports it. Semantic units, timezone, privacy and freshness are contract obligations even when column types match. The lab implements a conservative consumer rule, not a universal Avro or Protobuf compatibility checker. Use schema registry policies and consumer contract tests for the actual encoding."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://bitol-io.github.io/open-data-contract-standard/latest/home/"];
 export default c;
