@@ -1,2 +1,4 @@
-# ai_engieering_lab
-AI Engineering Concepts Explanied in easyway!
+# AI Engineering Lab v0.3
+Static, dependency-free educational website. Run `python3 -m http.server 8000` and visit localhost:8000. Run `npm test` for automated smoke tests. Deploy on Vercel using Other preset, no build command, output directory `.`.
+
+Includes 10 domains, 212 section explanations, 631 concept entries, 13 foundation sections, 30 labs with shared animated SVG renderer and 10 illustrative production scenarios. Animation is generic pipeline playback, not specialized physical simulation or true 3D. Individual comprehensive concept lessons, hundreds of specialized labs, advanced 3D and browser validation remain outstanding. Case studies are hypothetical, not verified real deployments. No paid API or backend required.
