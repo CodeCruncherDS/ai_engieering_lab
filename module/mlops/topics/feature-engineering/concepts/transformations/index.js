@@ -1,58 +1,72 @@
 const c={
   "id": "transformations",
   "topic": "Feature engineering",
-  "title": "Feature transformations",
+  "title": "Transformations",
   "sections": [
     {
-      "title": "Real-world problem and technical foundations",
-      "text": "Delivery time prediction. Convert raw values into model inputs using encoding, scaling, aggregation and time-aware transformations. Fit learned transforms only on training data.",
+      "title": "Fundamentals",
+      "text": "Feature transformations include scaling, encoding, aggregation and nonlinear transforms. Persist fitted parameters and apply the same implementation at serving time."
+    },
+    {
+      "title": "Real-world example: Delivery ETA",
+      "text": "Distance values are standardized using training mean 50 and standard deviation 10; never refit from live requests.",
       "animation": {
         "duration": 40,
         "nodes": [
-          "Raw input",
-          "Fit",
-          "Transform",
-          "Predict"
+          "Fit statistics on training data",
+          "Persist mean and variance",
+          "Transform incoming feature",
+          "Check serving parity"
         ],
         "steps": [
-          "Fit training statistics",
-          "Persist transform parameters",
-          "Apply same transform to inference",
-          "Check feature parity"
-        ]
+          "Fit statistics on training data",
+          "Persist mean and variance",
+          "Transform incoming feature",
+          "Check serving parity"
+        ],
+        "kind": "transformations"
       }
     },
     {
-      "title": "Production implementation and failure handling",
-      "text": "Persist fitted transforms with the model and validate training-serving parity.",
+      "title": "Mathematics and measurement",
+      "text": "z = (x − μ)/σ. Zero variance requires explicit handling."
+    },
+    {
+      "title": "Implementation example",
+      "text": "from sklearn.preprocessing import StandardScaler\ns = StandardScaler().fit([[40],[50],[60]])\nprint(s.transform([[70]]))"
+    },
+    {
+      "title": "Production failures and mitigation",
+      "text": "Unknown categories and unit changes can break parity. Use a pipeline and input contract.",
       "animation": {
         "duration": 35,
         "nodes": [
-          "Raw input",
-          "Fit",
-          "Transform",
-          "Predict"
+          "Fit statistics on training data",
+          "Persist mean and variance",
+          "Detect and isolate",
+          "Recover safely"
         ],
         "steps": [
-          "Fit training statistics",
-          "Persist transform parameters",
-          "Persist fitted transforms with the model and validate training-serving parity.",
-          "Check feature parity"
-        ]
+          "Fit statistics on training data",
+          "Persist mean and variance",
+          "Unknown categories and unit changes can break parity. Use a pipeline and input contract.",
+          "Verify output and resume only after validation"
+        ],
+        "kind": "transformations"
       }
     },
     {
       "title": "Assessment",
-      "text": "For the delivery time prediction scenario, identify the input contract, expected output, failure detection and recovery procedure. Explain the trade-offs in the implementation above."
+      "text": "Explain the correctness invariant in this scenario. Identify how a late or invalid input affects the output, propose a monitoring metric, and describe a safe recovery procedure. Compare your proposed approach against the production considerations above."
     }
   ],
   "experiment": {
-    "description": "Illustrative deterministic calculation: Standardized value for mean 50 and SD 10",
+    "description": "Illustrative scenario: Standardized value",
     "label": "Input value"
   },
   "references": [
     "https://scikit-learn.org/stable/modules/preprocessing.html"
   ]
 };
-c.experiment.calculate=v=>"Standardized value for mean 50 and SD 10: "+((v-50)/10).toFixed(2);
+c.experiment.calculate=v=>"Standardized value: "+String((v-50)/10);
 export default c;

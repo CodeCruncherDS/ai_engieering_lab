@@ -4,55 +4,69 @@ const c={
   "title": "Schema validation",
   "sections": [
     {
-      "title": "Real-world problem and technical foundations",
-      "text": "Bank transaction ingestion. Validate names, types, nullability, ranges and categorical domains before publishing a dataset. Version contracts and distinguish compatible additions from breaking changes.",
+      "title": "Fundamentals",
+      "text": "A schema contract distinguishes structural validity from statistical quality. Validate required columns, types, nullability, ranges, uniqueness and enumerations before committing a training partition. A nullable additive field is usually backward compatible; removing a required field or changing its meaning is not."
+    },
+    {
+      "title": "Real-world example: Bank payment ingestion",
+      "text": "A payment amount must be nonnegative, currency must belong to the supported ISO currency set, and transaction_id must be unique. The input batch is staged; valid rows are committed atomically and invalid rows are quarantined with reason codes.",
       "animation": {
         "duration": 40,
         "nodes": [
-          "Producer",
-          "Contract",
-          "Validator",
-          "Quarantine"
+          "Receive 10000 payments",
+          "Validate required fields and ranges",
+          "Route invalid rows to quarantine",
+          "Commit valid partition"
         ],
         "steps": [
-          "Receive transaction records",
-          "Compare types and required fields",
-          "Reject incompatible rows",
-          "Publish validated records"
-        ]
+          "Receive 10000 payments",
+          "Validate required fields and ranges",
+          "Route invalid rows to quarantine",
+          "Commit valid partition"
+        ],
+        "kind": "schema"
       }
     },
     {
-      "title": "Production implementation and failure handling",
-      "text": "Quarantine invalid records; report violation counts by producer. Never silently coerce identifiers or timestamps.",
+      "title": "Mathematics and measurement",
+      "text": "Invalid fraction = rejected / received. Gate publishing on both the rejected fraction and critical-field violations."
+    },
+    {
+      "title": "Implementation example",
+      "text": "def valid(row):\n    return isinstance(row.get(\"amount\"), (int, float)) and row[\"amount\"] >= 0 and row.get(\"currency\") in {\"INR\", \"USD\"} and bool(row.get(\"transaction_id\"))"
+    },
+    {
+      "title": "Production failures and mitigation",
+      "text": "A schema may pass while the distribution changes. Monitor drift separately. Never automatically coerce malformed IDs.",
       "animation": {
         "duration": 35,
         "nodes": [
-          "Producer",
-          "Contract",
-          "Validator",
-          "Quarantine"
+          "Receive 10000 payments",
+          "Validate required fields and ranges",
+          "Detect and isolate",
+          "Recover safely"
         ],
         "steps": [
-          "Receive transaction records",
-          "Compare types and required fields",
-          "Quarantine invalid records; report violation counts by producer. Never silently coerce identifiers or timestamps.",
-          "Publish validated records"
-        ]
+          "Receive 10000 payments",
+          "Validate required fields and ranges",
+          "A schema may pass while the distribution changes. Monitor drift separately. Never automatically coerce malformed IDs.",
+          "Verify output and resume only after validation"
+        ],
+        "kind": "schema"
       }
     },
     {
       "title": "Assessment",
-      "text": "For the bank transaction ingestion scenario, identify the input contract, expected output, failure detection and recovery procedure. Explain the trade-offs in the implementation above."
+      "text": "Explain the correctness invariant in this scenario. Identify how a late or invalid input affects the output, propose a monitoring metric, and describe a safe recovery procedure. Compare your proposed approach against the production considerations above."
     }
   ],
   "experiment": {
-    "description": "Illustrative deterministic calculation: Expected rejected records out of 10000",
-    "label": "Invalid records (%)"
+    "description": "Illustrative scenario: Accepted payments",
+    "label": "Invalid payment rows"
   },
   "references": [
     "https://greatexpectations.io/"
   ]
 };
-c.experiment.calculate=v=>"Expected rejected records out of 10000: "+(v*100).toFixed(2);
+c.experiment.calculate=v=>"Accepted payments: "+String(10000 - v*100);
 export default c;

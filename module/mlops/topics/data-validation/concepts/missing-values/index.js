@@ -4,55 +4,69 @@ const c={
   "title": "Missing values",
   "sections": [
     {
-      "title": "Real-world problem and technical foundations",
-      "text": "Hospital appointment forecasting. Distinguish missing completely at random, missing at random and informative missingness. Fit imputation statistics on training data; preserve missingness indicators when justified.",
+      "title": "Fundamentals",
+      "text": "Missingness may be MCAR, MAR or MNAR. The mechanism is an assumption, not something established by a missing-value count alone. Numeric median imputation is robust to extreme values; categorical unknown buckets preserve absence. Fit imputation only on the training set."
+    },
+    {
+      "title": "Real-world example: Hospital appointment demand",
+      "text": "Appointment demand features may lack weather readings. Persist the training median, add a missingness indicator if useful, and monitor missingness separately from prediction accuracy.",
       "animation": {
         "duration": 40,
         "nodes": [
-          "Raw rows",
-          "Missingness",
-          "Imputer",
-          "Model"
+          "Profile missing readings",
+          "Fit median on training set",
+          "Apply persisted median to inference",
+          "Monitor changes in missingness"
         ],
         "steps": [
-          "Profile missing values",
-          "Fit training median",
-          "Transform held-out rows",
-          "Monitor missingness changes"
-        ]
+          "Profile missing readings",
+          "Fit median on training set",
+          "Apply persisted median to inference",
+          "Monitor changes in missingness"
+        ],
+        "kind": "missing-values"
       }
     },
     {
-      "title": "Production implementation and failure handling",
-      "text": "Monitor missingness by source and segment; avoid imputing labels or treating zero as missing without a contract.",
+      "title": "Mathematics and measurement",
+      "text": "Imputed value = training median when x is missing. Missing rate = missing / total."
+    },
+    {
+      "title": "Implementation example",
+      "text": "from statistics import median\ntrain = [10, 20, None, 90]\nm = median(x for x in train if x is not None)\nresult = [m if x is None else x for x in [None, 80]]"
+    },
+    {
+      "title": "Production failures and mitigation",
+      "text": "Never impute missing labels without a justified labeling strategy. Monitor shifts in the missingness mechanism.",
       "animation": {
         "duration": 35,
         "nodes": [
-          "Raw rows",
-          "Missingness",
-          "Imputer",
-          "Model"
+          "Profile missing readings",
+          "Fit median on training set",
+          "Detect and isolate",
+          "Recover safely"
         ],
         "steps": [
-          "Profile missing values",
-          "Fit training median",
-          "Monitor missingness by source and segment; avoid imputing labels or treating zero as missing without a contract.",
-          "Monitor missingness changes"
-        ]
+          "Profile missing readings",
+          "Fit median on training set",
+          "Never impute missing labels without a justified labeling strategy. Monitor shifts in the missingness mechanism.",
+          "Verify output and resume only after validation"
+        ],
+        "kind": "missing-values"
       }
     },
     {
       "title": "Assessment",
-      "text": "For the hospital appointment forecasting scenario, identify the input contract, expected output, failure detection and recovery procedure. Explain the trade-offs in the implementation above."
+      "text": "Explain the correctness invariant in this scenario. Identify how a late or invalid input affects the output, propose a monitoring metric, and describe a safe recovery procedure. Compare your proposed approach against the production considerations above."
     }
   ],
   "experiment": {
-    "description": "Illustrative deterministic calculation: Rows requiring handling out of 10000",
-    "label": "Missing rows (%)"
+    "description": "Illustrative scenario: Readings to impute",
+    "label": "Missing readings (%)"
   },
   "references": [
     "https://scikit-learn.org/stable/modules/impute.html"
   ]
 };
-c.experiment.calculate=v=>"Rows requiring handling out of 10000: "+(v*100).toFixed(2);
+c.experiment.calculate=v=>"Readings to impute: "+String(v*100);
 export default c;

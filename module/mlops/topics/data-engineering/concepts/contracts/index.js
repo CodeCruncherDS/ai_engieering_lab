@@ -4,55 +4,69 @@ const c={
   "title": "Data contracts",
   "sections": [
     {
-      "title": "Real-world problem and technical foundations",
-      "text": "Product catalog feeds. A contract defines schema, semantic constraints, ownership, freshness and compatibility expectations between producers and consumers.",
+      "title": "Fundamentals",
+      "text": "Contracts specify structural schema, semantics, ownership, freshness, compatibility and service expectations. Enforce them in producer CI and consumer runtime."
+    },
+    {
+      "title": "Real-world example: Catalog integration",
+      "text": "A product price changes from rupees to paise. The numerical type remains identical but the meaning changes, so a semantic version or explicit unit is required.",
       "animation": {
         "duration": 40,
         "nodes": [
-          "Producer",
-          "Contract",
-          "CI",
-          "Consumer"
+          "Propose catalog change",
+          "Validate structural and semantic contract",
+          "Reject incompatible revision",
+          "Publish versioned feed"
         ],
         "steps": [
-          "Propose schema change",
-          "Check compatibility",
-          "Reject breaking revision",
-          "Publish compatible feed"
-        ]
+          "Propose catalog change",
+          "Validate structural and semantic contract",
+          "Reject incompatible revision",
+          "Publish versioned feed"
+        ],
+        "kind": "contracts"
       }
     },
     {
-      "title": "Production implementation and failure handling",
-      "text": "Enforce compatibility in CI and runtime; coordinate breaking changes using versioned interfaces.",
+      "title": "Mathematics and measurement",
+      "text": "Freshness lag = current time − last successful publication time."
+    },
+    {
+      "title": "Implementation example",
+      "text": "def compatible(old, new):\n    return all(new.get(k) == t for k,t in old.items())"
+    },
+    {
+      "title": "Production failures and mitigation",
+      "text": "Coordinate breaking changes through versioned interfaces and dual publication.",
       "animation": {
         "duration": 35,
         "nodes": [
-          "Producer",
-          "Contract",
-          "CI",
-          "Consumer"
+          "Propose catalog change",
+          "Validate structural and semantic contract",
+          "Detect and isolate",
+          "Recover safely"
         ],
         "steps": [
-          "Propose schema change",
-          "Check compatibility",
-          "Enforce compatibility in CI and runtime; coordinate breaking changes using versioned interfaces.",
-          "Publish compatible feed"
-        ]
+          "Propose catalog change",
+          "Validate structural and semantic contract",
+          "Coordinate breaking changes through versioned interfaces and dual publication.",
+          "Verify output and resume only after validation"
+        ],
+        "kind": "contracts"
       }
     },
     {
       "title": "Assessment",
-      "text": "For the product catalog feeds scenario, identify the input contract, expected output, failure detection and recovery procedure. Explain the trade-offs in the implementation above."
+      "text": "Explain the correctness invariant in this scenario. Identify how a late or invalid input affects the output, propose a monitoring metric, and describe a safe recovery procedure. Compare your proposed approach against the production considerations above."
     }
   ],
   "experiment": {
-    "description": "Illustrative deterministic calculation: Contract violations out of 10000",
-    "label": "Violations (%)"
+    "description": "Illustrative scenario: Freshness violation (1 = yes)",
+    "label": "Minutes since last publication"
   },
   "references": [
     "https://open-data-contract-standard.github.io/"
   ]
 };
-c.experiment.calculate=v=>"Contract violations out of 10000: "+(v*100).toFixed(2);
+c.experiment.calculate=v=>"Freshness violation (1 = yes): "+String(v>30?1:0);
 export default c;

@@ -4,55 +4,69 @@ const c={
   "title": "Feature selection",
   "sections": [
     {
-      "title": "Real-world problem and technical foundations",
-      "text": "Customer churn. Select features using filters, wrappers or embedded regularization. Evaluate selection inside cross-validation to prevent optimistic estimates.",
+      "title": "Fundamentals",
+      "text": "Filter methods score features independently, wrappers evaluate subsets, embedded methods learn sparsity. Feature selection must be fitted inside cross-validation to prevent information leakage."
+    },
+    {
+      "title": "Real-world example: Customer churn",
+      "text": "Compare a compact churn model against a full model with temporal validation and feature acquisition cost.",
       "animation": {
         "duration": 40,
         "nodes": [
-          "Features",
-          "CV fold",
-          "Selector",
-          "Model"
+          "Partition validation folds",
+          "Fit selector inside training fold",
+          "Train compact model",
+          "Evaluate held-out fold"
         ],
         "steps": [
-          "Partition training folds",
-          "Fit selector inside fold",
-          "Train with selected features",
+          "Partition validation folds",
+          "Fit selector inside training fold",
+          "Train compact model",
           "Evaluate held-out fold"
-        ]
+        ],
+        "kind": "selection"
       }
     },
     {
-      "title": "Production implementation and failure handling",
-      "text": "Consider feature acquisition cost, stability, correlated predictors and fairness; validate on future data.",
+      "title": "Mathematics and measurement",
+      "text": "Retention fraction = selected features / candidate features."
+    },
+    {
+      "title": "Implementation example",
+      "text": "from sklearn.pipeline import make_pipeline\nfrom sklearn.feature_selection import SelectKBest, f_classif\nfrom sklearn.linear_model import LogisticRegression\nmodel = make_pipeline(SelectKBest(f_classif, k=5), LogisticRegression())"
+    },
+    {
+      "title": "Production failures and mitigation",
+      "text": "Correlated features may substitute for each other; monitor selection stability and fairness.",
       "animation": {
         "duration": 35,
         "nodes": [
-          "Features",
-          "CV fold",
-          "Selector",
-          "Model"
+          "Partition validation folds",
+          "Fit selector inside training fold",
+          "Detect and isolate",
+          "Recover safely"
         ],
         "steps": [
-          "Partition training folds",
-          "Fit selector inside fold",
-          "Consider feature acquisition cost, stability, correlated predictors and fairness; validate on future data.",
-          "Evaluate held-out fold"
-        ]
+          "Partition validation folds",
+          "Fit selector inside training fold",
+          "Correlated features may substitute for each other; monitor selection stability and fairness.",
+          "Verify output and resume only after validation"
+        ],
+        "kind": "selection"
       }
     },
     {
       "title": "Assessment",
-      "text": "For the customer churn scenario, identify the input contract, expected output, failure detection and recovery procedure. Explain the trade-offs in the implementation above."
+      "text": "Explain the correctness invariant in this scenario. Identify how a late or invalid input affects the output, propose a monitoring metric, and describe a safe recovery procedure. Compare your proposed approach against the production considerations above."
     }
   ],
   "experiment": {
-    "description": "Illustrative deterministic calculation: Retained features out of 100",
+    "description": "Illustrative scenario: Selected from 100 features",
     "label": "Retained features (%)"
   },
   "references": [
     "https://scikit-learn.org/stable/modules/feature_selection.html"
   ]
 };
-c.experiment.calculate=v=>"Retained features out of 100: "+(v*1).toFixed(2);
+c.experiment.calculate=v=>"Selected from 100 features: "+String(v);
 export default c;

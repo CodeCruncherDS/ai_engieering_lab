@@ -4,55 +4,69 @@ const c={
   "title": "Lineage",
   "sections": [
     {
-      "title": "Real-world problem and technical foundations",
-      "text": "Insurance risk models. Track relationships between source datasets, transformations, features, runs and deployed artifacts. Capture identifiers and timestamps rather than relying on filenames.",
+      "title": "Fundamentals",
+      "text": "Lineage links source datasets, transformations, runs and model artifacts with stable identifiers. Capture input/output versions and timestamps; track column-level lineage where supported."
+    },
+    {
+      "title": "Real-world example: Insurance underwriting",
+      "text": "A defective premium calculation affects a feature table and two downstream models. Traverse descendants to identify impacted runs and deployments.",
       "animation": {
         "duration": 40,
         "nodes": [
-          "Source",
-          "Feature job",
-          "Run",
-          "Model"
+          "Register source version",
+          "Capture feature job lineage",
+          "Associate model run and artifact",
+          "Trace affected descendants"
         ],
         "steps": [
-          "Register source dataset",
-          "Record transformation inputs",
-          "Associate run with artifacts",
-          "Trace deployed model back to source"
-        ]
+          "Register source version",
+          "Capture feature job lineage",
+          "Associate model run and artifact",
+          "Trace affected descendants"
+        ],
+        "kind": "lineage"
       }
     },
     {
-      "title": "Production implementation and failure handling",
-      "text": "Use lineage to identify affected models after upstream defects; validate completeness across tools.",
+      "title": "Mathematics and measurement",
+      "text": "Blast radius = reachable downstream assets in a directed graph."
+    },
+    {
+      "title": "Implementation example",
+      "text": "def descendants(graph, start):\n    seen, todo = set(), list(graph.get(start, []))\n    while todo:\n        n = todo.pop()\n        if n not in seen:\n            seen.add(n); todo.extend(graph.get(n, []))\n    return seen"
+    },
+    {
+      "title": "Production failures and mitigation",
+      "text": "Missing lineage edges cause underestimated impact. Validate instrumentation and ownership.",
       "animation": {
         "duration": 35,
         "nodes": [
-          "Source",
-          "Feature job",
-          "Run",
-          "Model"
+          "Register source version",
+          "Capture feature job lineage",
+          "Detect and isolate",
+          "Recover safely"
         ],
         "steps": [
-          "Register source dataset",
-          "Record transformation inputs",
-          "Use lineage to identify affected models after upstream defects; validate completeness across tools.",
-          "Trace deployed model back to source"
-        ]
+          "Register source version",
+          "Capture feature job lineage",
+          "Missing lineage edges cause underestimated impact. Validate instrumentation and ownership.",
+          "Verify output and resume only after validation"
+        ],
+        "kind": "lineage"
       }
     },
     {
       "title": "Assessment",
-      "text": "For the insurance risk models scenario, identify the input contract, expected output, failure detection and recovery procedure. Explain the trade-offs in the implementation above."
+      "text": "Explain the correctness invariant in this scenario. Identify how a late or invalid input affects the output, propose a monitoring metric, and describe a safe recovery procedure. Compare your proposed approach against the production considerations above."
     }
   ],
   "experiment": {
-    "description": "Illustrative deterministic calculation: Potentially affected records out of 10000",
-    "label": "Affected records (%)"
+    "description": "Illustrative scenario: Affected downstream jobs (2 per partition, 100 partitions)",
+    "label": "Affected source partitions (%)"
   },
   "references": [
     "https://openlineage.io/docs/"
   ]
 };
-c.experiment.calculate=v=>"Potentially affected records out of 10000: "+(v*100).toFixed(2);
+c.experiment.calculate=v=>"Affected downstream jobs (2 per partition, 100 partitions): "+String(v*2);
 export default c;

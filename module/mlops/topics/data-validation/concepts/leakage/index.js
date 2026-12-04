@@ -4,55 +4,69 @@ const c={
   "title": "Data leakage",
   "sections": [
     {
-      "title": "Real-world problem and technical foundations",
-      "text": "Credit default prediction. Split by prediction time and fit preprocessing on training data only. Exclude features unavailable at decision time, including post-outcome collections activity.",
+      "title": "Fundamentals",
+      "text": "Leakage occurs when training features contain information not available at the prediction timestamp, or evaluation observations influence fitting. Split temporally and group by entity when repeated examples can overlap. Fit preprocessing inside each training fold."
+    },
+    {
+      "title": "Real-world example: Credit underwriting",
+      "text": "At loan application time, a future repayment status cannot be known. An as-of join admits only feature events with event time and availability time no later than the application timestamp.",
       "animation": {
         "duration": 40,
         "nodes": [
-          "Historical data",
-          "Time cutoff",
-          "Features",
-          "Validation"
+          "Set application cutoff",
+          "Identify future repayment data",
+          "Exclude unavailable features",
+          "Evaluate later applications"
         ],
         "steps": [
-          "Set loan decision timestamp",
-          "Exclude future observations",
-          "Fit transforms on training partition",
-          "Evaluate on later loans"
-        ]
+          "Set application cutoff",
+          "Identify future repayment data",
+          "Exclude unavailable features",
+          "Evaluate later applications"
+        ],
+        "kind": "leakage"
       }
     },
     {
-      "title": "Production implementation and failure handling",
-      "text": "Audit feature availability timestamps and entity overlap; use temporal validation and group splits.",
+      "title": "Mathematics and measurement",
+      "text": "Leakage count = sum of rows whose feature availability exceeds prediction time."
+    },
+    {
+      "title": "Implementation example",
+      "text": "def available(feature_time, arrival_time, prediction_time):\n    return max(feature_time, arrival_time) <= prediction_time"
+    },
+    {
+      "title": "Production failures and mitigation",
+      "text": "Event time alone is insufficient if the event arrived late. Audit availability timestamps and label windows.",
       "animation": {
         "duration": 35,
         "nodes": [
-          "Historical data",
-          "Time cutoff",
-          "Features",
-          "Validation"
+          "Set application cutoff",
+          "Identify future repayment data",
+          "Detect and isolate",
+          "Recover safely"
         ],
         "steps": [
-          "Set loan decision timestamp",
-          "Exclude future observations",
-          "Audit feature availability timestamps and entity overlap; use temporal validation and group splits.",
-          "Evaluate on later loans"
-        ]
+          "Set application cutoff",
+          "Identify future repayment data",
+          "Event time alone is insufficient if the event arrived late. Audit availability timestamps and label windows.",
+          "Verify output and resume only after validation"
+        ],
+        "kind": "leakage"
       }
     },
     {
       "title": "Assessment",
-      "text": "For the credit default prediction scenario, identify the input contract, expected output, failure detection and recovery procedure. Explain the trade-offs in the implementation above."
+      "text": "Explain the correctness invariant in this scenario. Identify how a late or invalid input affects the output, propose a monitoring metric, and describe a safe recovery procedure. Compare your proposed approach against the production considerations above."
     }
   ],
   "experiment": {
-    "description": "Illustrative deterministic calculation: Contaminated rows out of 10000",
-    "label": "Leaked rows (%)"
+    "description": "Illustrative scenario: Leaked rows",
+    "label": "Future feature rows (%)"
   },
   "references": [
     "https://scikit-learn.org/stable/common_pitfalls.html"
   ]
 };
-c.experiment.calculate=v=>"Contaminated rows out of 10000: "+(v*100).toFixed(2);
+c.experiment.calculate=v=>"Leaked rows: "+String(v*100);
 export default c;

@@ -4,55 +4,69 @@ const c={
   "title": "Snapshots",
   "sections": [
     {
-      "title": "Real-world problem and technical foundations",
-      "text": "Demand forecast training. A table snapshot identifies a consistent version of data and metadata. Record snapshot IDs with model runs to reproduce training inputs.",
+      "title": "Fundamentals",
+      "text": "Transactional table snapshots pin a consistent metadata and file set. Record table identifier and version alongside model runs. Isolation prevents reading half-written partitions."
+    },
+    {
+      "title": "Real-world example: Demand forecasting",
+      "text": "A forecast uses sales table version 42; new daily sales create version 43 without changing the pinned training read.",
       "animation": {
         "duration": 40,
         "nodes": [
-          "Table",
-          "Snapshot",
-          "Training",
-          "Registry"
+          "Commit sales snapshot",
+          "Pin table version 42",
+          "Commit newer data",
+          "Read pinned training snapshot"
         ],
         "steps": [
-          "Commit new table version",
-          "Pin snapshot identifier",
-          "Train using pinned data",
-          "Record snapshot with model"
-        ]
+          "Commit sales snapshot",
+          "Pin table version 42",
+          "Commit newer data",
+          "Read pinned training snapshot"
+        ],
+        "kind": "snapshots"
       }
     },
     {
-      "title": "Production implementation and failure handling",
-      "text": "Retention and vacuum may remove historical files; coordinate retention with audit requirements.",
+      "title": "Mathematics and measurement",
+      "text": "Snapshot age = current version time − pinned version time."
+    },
+    {
+      "title": "Implementation example",
+      "text": "SELECT * FROM sales VERSION AS OF 42;"
+    },
+    {
+      "title": "Production failures and mitigation",
+      "text": "Vacuum and retention may remove historical files; snapshots are not automatically permanent backups.",
       "animation": {
         "duration": 35,
         "nodes": [
-          "Table",
-          "Snapshot",
-          "Training",
-          "Registry"
+          "Commit sales snapshot",
+          "Pin table version 42",
+          "Detect and isolate",
+          "Recover safely"
         ],
         "steps": [
-          "Commit new table version",
-          "Pin snapshot identifier",
-          "Retention and vacuum may remove historical files; coordinate retention with audit requirements.",
-          "Record snapshot with model"
-        ]
+          "Commit sales snapshot",
+          "Pin table version 42",
+          "Vacuum and retention may remove historical files; snapshots are not automatically permanent backups.",
+          "Verify output and resume only after validation"
+        ],
+        "kind": "snapshots"
       }
     },
     {
       "title": "Assessment",
-      "text": "For the demand forecast training scenario, identify the input contract, expected output, failure detection and recovery procedure. Explain the trade-offs in the implementation above."
+      "text": "Explain the correctness invariant in this scenario. Identify how a late or invalid input affects the output, propose a monitoring metric, and describe a safe recovery procedure. Compare your proposed approach against the production considerations above."
     }
   ],
   "experiment": {
-    "description": "Illustrative deterministic calculation: Changed rows out of 10000",
+    "description": "Illustrative scenario: Changed records in 10000",
     "label": "Changed rows (%)"
   },
   "references": [
     "https://docs.delta.io/"
   ]
 };
-c.experiment.calculate=v=>"Changed rows out of 10000: "+(v*100).toFixed(2);
+c.experiment.calculate=v=>"Changed records in 10000: "+String(v*100);
 export default c;

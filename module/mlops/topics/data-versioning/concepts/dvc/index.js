@@ -4,55 +4,69 @@ const c={
   "title": "DVC",
   "sections": [
     {
-      "title": "Real-world problem and technical foundations",
-      "text": "Image classifier datasets. DVC tracks data and pipeline metadata in Git while storing large artifacts in remote storage. Reproduce stages using declared dependencies and outputs.",
+      "title": "Fundamentals",
+      "text": "DVC records dataset and pipeline metadata in Git and stores larger objects in content-addressed remote storage. Reproducibility also requires code, environment, parameters and seeds."
+    },
+    {
+      "title": "Real-world example: Image classification",
+      "text": "An image dataset is updated; commit its DVC metadata and upload the matching data objects. Restore the old Git revision and pull its data for comparison.",
       "animation": {
         "duration": 40,
         "nodes": [
-          "Git",
-          "DVC metadata",
-          "Remote",
-          "Training"
+          "Hash image dataset",
+          "Record metadata in Git",
+          "Upload data objects",
+          "Restore pinned revision"
         ],
         "steps": [
-          "Hash dataset",
-          "Commit metadata",
-          "Push artifacts to remote",
-          "Restore matching dataset for training"
-        ]
+          "Hash image dataset",
+          "Record metadata in Git",
+          "Upload data objects",
+          "Restore pinned revision"
+        ],
+        "kind": "dvc"
       }
     },
     {
-      "title": "Production implementation and failure handling",
-      "text": "Pin environment and code as well as data; verify remote access and retention.",
+      "title": "Mathematics and measurement",
+      "text": "Storage growth depends on unique changed objects, not simply the number of versions."
+    },
+    {
+      "title": "Implementation example",
+      "text": "dvc add data/images\ndvc push\ngit add data/images.dvc .gitignore\ngit commit -m \"Version training images\""
+    },
+    {
+      "title": "Production failures and mitigation",
+      "text": "Check remote access, object availability and retention before claiming reproducibility.",
       "animation": {
         "duration": 35,
         "nodes": [
-          "Git",
-          "DVC metadata",
-          "Remote",
-          "Training"
+          "Hash image dataset",
+          "Record metadata in Git",
+          "Detect and isolate",
+          "Recover safely"
         ],
         "steps": [
-          "Hash dataset",
-          "Commit metadata",
-          "Pin environment and code as well as data; verify remote access and retention.",
-          "Restore matching dataset for training"
-        ]
+          "Hash image dataset",
+          "Record metadata in Git",
+          "Check remote access, object availability and retention before claiming reproducibility.",
+          "Verify output and resume only after validation"
+        ],
+        "kind": "dvc"
       }
     },
     {
       "title": "Assessment",
-      "text": "For the image classifier datasets scenario, identify the input contract, expected output, failure detection and recovery procedure. Explain the trade-offs in the implementation above."
+      "text": "Explain the correctness invariant in this scenario. Identify how a late or invalid input affects the output, propose a monitoring metric, and describe a safe recovery procedure. Compare your proposed approach against the production considerations above."
     }
   ],
   "experiment": {
-    "description": "Illustrative deterministic calculation: Changed records out of 10000",
+    "description": "Illustrative scenario: Changed MB in a 1000 MB dataset (simplified)",
     "label": "Changed data (%)"
   },
   "references": [
     "https://dvc.org/doc"
   ]
 };
-c.experiment.calculate=v=>"Changed records out of 10000: "+(v*100).toFixed(2);
+c.experiment.calculate=v=>"Changed MB in a 1000 MB dataset (simplified): "+String(v*10);
 export default c;

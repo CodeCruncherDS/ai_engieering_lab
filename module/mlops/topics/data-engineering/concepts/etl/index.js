@@ -4,55 +4,69 @@ const c={
   "title": "ETL",
   "sections": [
     {
-      "title": "Real-world problem and technical foundations",
-      "text": "Retail sales warehouse. Extract source records, transform into a canonical schema, then load validated output. Use incremental watermarks and idempotent writes.",
+      "title": "Fundamentals",
+      "text": "Extract, transform, load validates and reshapes data before the destination commit. Incremental extraction uses a durable watermark and deterministic deduplication. Commit the output and checkpoint only after successful processing."
+    },
+    {
+      "title": "Real-world example: Retail sales warehouse",
+      "text": "POS records are extracted, currency normalized, duplicates removed, and the target partition replaced transactionally.",
       "animation": {
         "duration": 40,
         "nodes": [
-          "POS",
-          "Extract",
-          "Transform",
-          "Warehouse"
+          "Extract source partition",
+          "Normalize transaction values",
+          "Deduplicate and validate",
+          "Commit partition and watermark"
         ],
         "steps": [
-          "Read sales records",
-          "Normalize currency and timestamps",
-          "Deduplicate transaction IDs",
-          "Commit validated partition"
-        ]
+          "Extract source partition",
+          "Normalize transaction values",
+          "Deduplicate and validate",
+          "Commit partition and watermark"
+        ],
+        "kind": "etl"
       }
     },
     {
-      "title": "Production implementation and failure handling",
-      "text": "Handle late records, duplicates and partial writes with staging and reconciliation.",
+      "title": "Mathematics and measurement",
+      "text": "Accepted = extracted − rejected − duplicates (disjoint counts)."
+    },
+    {
+      "title": "Implementation example",
+      "text": "def dedupe(rows):\n    return list({r[\"id\"]: r for r in rows}.values())"
+    },
+    {
+      "title": "Production failures and mitigation",
+      "text": "A failed write must not advance the watermark. Replay with idempotent keys.",
       "animation": {
         "duration": 35,
         "nodes": [
-          "POS",
-          "Extract",
-          "Transform",
-          "Warehouse"
+          "Extract source partition",
+          "Normalize transaction values",
+          "Detect and isolate",
+          "Recover safely"
         ],
         "steps": [
-          "Read sales records",
-          "Normalize currency and timestamps",
-          "Handle late records, duplicates and partial writes with staging and reconciliation.",
-          "Commit validated partition"
-        ]
+          "Extract source partition",
+          "Normalize transaction values",
+          "A failed write must not advance the watermark. Replay with idempotent keys.",
+          "Verify output and resume only after validation"
+        ],
+        "kind": "etl"
       }
     },
     {
       "title": "Assessment",
-      "text": "For the retail sales warehouse scenario, identify the input contract, expected output, failure detection and recovery procedure. Explain the trade-offs in the implementation above."
+      "text": "Explain the correctness invariant in this scenario. Identify how a late or invalid input affects the output, propose a monitoring metric, and describe a safe recovery procedure. Compare your proposed approach against the production considerations above."
     }
   ],
   "experiment": {
-    "description": "Illustrative deterministic calculation: Accepted rows out of 10000",
+    "description": "Illustrative scenario: Accepted rows",
     "label": "Rejected rows (%)"
   },
   "references": [
     "https://airflow.apache.org/docs/"
   ]
 };
-c.experiment.calculate=v=>"Accepted rows out of 10000: "+(10000-v*100).toFixed(2);
+c.experiment.calculate=v=>"Accepted rows: "+String(10000-v*100);
 export default c;
