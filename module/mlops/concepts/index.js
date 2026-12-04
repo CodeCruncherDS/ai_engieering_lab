@@ -1,2 +1,15 @@
-import canary from './canary.js';
-export const concepts=[canary];
+import c0 from './canary.js';
+import c1 from './schema.js';
+import c2 from './leakage.js';
+import c3 from './missing-values.js';
+import c4 from './etl.js';
+import c5 from './elt.js';
+import c6 from './cdc.js';
+import c7 from './streaming.js';
+import c8 from './contracts.js';
+import c9 from './dvc.js';
+import c10 from './snapshots.js';
+import c11 from './lineage.js';
+import c12 from './transformations.js';
+import c13 from './selection.js';
+export const concepts=[c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,c10,c11,c12,c13];
