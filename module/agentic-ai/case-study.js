@@ -1,0 +1,1 @@
+export default ['IT incident triage','An agent investigates alerts without permission to modify production.','Read-only tools collect logs; supervisor delegates diagnosis; approval gates remediation; checkpoint tool calls.','Measure task success, unauthorized actions and duplicate side effects.'];

@@ -1,0 +1,22 @@
+export default [
+  "Parameters are learned weights; context length bounds the tokens a model can process. Model architecture and precision affect memory and compute.",
+  "BPE merges frequent symbol pairs; WordPiece uses a vocabulary learned by its own scoring procedure; Unigram selects segmentations from a probabilistic vocabulary.",
+  "Prefill processes input tokens; decode produces subsequent tokens autoregressively. The generated token becomes part of the next input.",
+  "Temperature rescales logits; top-k limits candidates by rank; top-p limits cumulative probability. Repetition penalties alter scores and may distort factual repetition.",
+  "KV cache stores attention keys and values from prior tokens. Its size grows with sequence length; eviction trades memory against recomputation or context loss.",
+  "Static batches wait for all requests; dynamic batching groups arrivals; continuous batching admits and removes sequences during generation.",
+  "FlashAttention reduces memory traffic for exact attention; PagedAttention manages KV cache in blocks; sliding windows restrict attended positions.",
+  "Speculative decoding proposes tokens with a draft mechanism and verifies them with the target. Prefix caching reuses compatible KV blocks; chunked prefill interleaves work.",
+  "Quantization reduces representation precision; GPTQ and AWQ are weight quantization approaches, GGUF is a file format. Measure quality and hardware compatibility.",
+  "Serving runtimes schedule requests, manage memory and expose inference APIs. Benchmark time to first token, throughput and inter-token latency on target hardware.",
+  "Tensor parallelism splits operations, pipeline parallelism splits layers, expert parallelism distributes experts, data parallelism replicates model instances.",
+  "SSE streams events over HTTP; structured output constrains format; tool calls are requests to external execution, not execution itself.",
+  "Gateways route requests, enforce quotas and apply fallbacks. Avoid retrying non-idempotent tool actions blindly.",
+  "Few-shot examples guide behavior. Version prompts with model settings and evaluation datasets; test changes against regressions.",
+  "Evaluate relevance, groundedness and safety separately. Calibrate model judges against human labels and check bias.",
+  "Trace request spans and record input/output token counts, queue time and decode latency. Redact sensitive content before logging.",
+  "Treat retrieved content as untrusted data. Validate tool arguments and output schemas, enforce permissions outside the model.",
+  "Cache only compatible requests; route by quality and cost constraints. Reserve output budget and measure cost per successful task.",
+  "GPU clusters support sustained workloads; serverless may suit bursty traffic; edge inference trades capacity for locality and privacy.",
+  "Disaggregated serving separates prefill and decode resources; KV transfer adds network overhead. Test-time compute trades extra inference work for potential quality gains."
+];

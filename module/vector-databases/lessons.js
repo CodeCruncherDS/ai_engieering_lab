@@ -1,0 +1,23 @@
+export default [
+  "Vectors represent features as coordinates; normalization rescales magnitude, often to unit length.",
+  "Embedding spaces group related representations according to training objectives; visual projections distort high-dimensional distances.",
+  "Cosine measures angle, Euclidean measures straight-line distance, Manhattan sums absolute differences and dot product measures alignment with magnitude.",
+  "Brute-force search scores every vector and selects top results; it provides an exact baseline for ANN evaluation.",
+  "ANN trades exactness for latency and memory. Measure recall against exact results under realistic queries.",
+  "HNSW builds layered proximity graphs; search explores candidates from upper layers down. Construction and search breadth trade recall for cost.",
+  "IVF assigns vectors to centroid clusters and searches selected lists. More probes generally improve recall at higher cost.",
+  "Scalar quantization compresses individual values; product quantization encodes subspaces; binary quantization uses bits. Measure reconstruction and retrieval loss.",
+  "Disk-oriented indexes reduce RAM requirements using SSD access patterns and graph traversal. Cache behavior matters.",
+  "Inverted indexes map terms or sparse dimensions to postings, avoiding scans of zero entries.",
+  "Hybrid retrieval combines dense and sparse rankings using fusion or calibrated scores. Evaluate lexical and semantic queries separately.",
+  "Pre-filtering restricts candidates before search; post-filtering may return too few results. Payload indexes accelerate predicates.",
+  "Collections and namespaces organize vectors; schemas define dimensions, metrics and metadata. Enforce tenant isolation.",
+  "Upsert inserts or replaces by ID; deletes must propagate to replicas and indexes. Track version conflicts.",
+  "Sharding partitions data; replication improves availability; consistency controls visibility of writes across replicas.",
+  "Persistence stores durable state; snapshots capture recoverable versions. Test restore and index reconstruction.",
+  "Measure recall, queries per second, latency percentiles and memory at fixed dataset and concurrency.",
+  "Vector platforms differ in filtering, deployment, consistency and operations. Benchmark the same workload across candidates.",
+  "FAISS, hnswlib and ScaNN provide search algorithms rather than complete managed database services.",
+  "Plan backups, migrations and reindexing with dual writes or controlled cutovers. Verify counts and retrieval quality.",
+  "Multi-vector retrieval stores multiple representations per item; late interaction aggregates token-level scores; learned indexes need workload-specific validation."
+];

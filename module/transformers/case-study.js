@@ -1,0 +1,1 @@
+export default ['Long-document assistant','Long prompts increase memory and latency.','Profile sequence lengths; choose compatible attention implementation; apply masking and context limits; test positional behavior.','Compare quality across lengths and measure peak memory and latency.'];

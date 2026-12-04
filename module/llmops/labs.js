@@ -1,0 +1,3 @@
+import {lab} from '../common/simulation/lab.js';
+export const primary = {title:'KV cache memory',nodes:['Prompt','Tokenize','Prefill','KV cache','Decode','Output'],label:'Sequence tokens',min:128,max:8192,value:2048,calc:v=>`KV cache: ${(2*32*8*128*2*v/1048576).toFixed(1)} MiB per sequence (32 layers, 8 KV heads, head size 128, FP16).`};
+export const additional = [lab('Temperature sampling','Temperature × 10',1,30,10,['Logits','Scale','Softmax'],v=>{let a=[3,2,1].map(x=>Math.exp((x-3)/(v/10)));return a.map(x=>(x/a.reduce((s,t)=>s+t,0)).toFixed(4)).join(' | ')}),lab('Decode throughput','Concurrent sequences',1,64,8,['Queue','Batch','Decode'],v=>`Illustrative throughput: ${v*20} tokens/s assuming 20 tokens/s per sequence; contention omitted.`)];

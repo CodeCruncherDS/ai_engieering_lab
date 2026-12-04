@@ -1,0 +1,1 @@
+export default ['Customer support inference','Bursty traffic causes long queues and GPU memory pressure.','Route requests by model and token budget; batch continuously; cap context; monitor prefill and decode separately.','Track TTFT, inter-token latency, throughput and OOMs; shed load before saturation.'];

@@ -1,0 +1,3 @@
+import {lab} from '../common/simulation/lab.js';
+export const primary = {title:'Registry promotion and rollback',nodes:['Experiment','Run','Artifact','Register','Validate','Alias','Serve'],label:'Candidate model version',min:1,max:5,value:3,calc:(v,s)=>s>=5?`champion → version ${v}; previous alias target retained for rollback.`:`Candidate version ${v}; champion remains version 1 until promotion.`};
+export const additional = [lab('Candidate quality gate','Candidate score (%)',0,100,85,['Run','Evaluate','Gate'],v=>v>=80?'Eligible for approval (threshold 80%).':'Rejected by quality gate.'),lab('Artifact retention budget','Versions retained',1,30,10,['Artifacts','Retention','Storage'],v=>`Storage: ${v*2} GiB at 2 GiB per version, no deduplication.`)];

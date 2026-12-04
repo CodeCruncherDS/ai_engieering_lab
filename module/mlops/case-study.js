@@ -1,0 +1,1 @@
+export default ['Retail demand forecasting','Daily sales arrive late and promotions shift demand.','Version point-in-time features; train on chronological splits; gate on WAPE and bias; deploy canary; monitor drift and forecast error.','Compare against seasonal baseline; rollback on sustained error regression.'];

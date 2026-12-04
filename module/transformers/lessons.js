@@ -1,0 +1,23 @@
+export default [
+  "Tensors generalize arrays; probability describes token distributions; calculus provides derivatives for training.",
+  "MLPs compose affine transformations and nonlinear activations. Width and depth affect capacity and compute.",
+  "N-grams use local history; RNNs maintain recurrent state; LSTMs use gates to manage long-range dependencies.",
+  "BPE merges symbols, Unigram uses probabilistic segmentation and WordPiece learns subword vocabulary. Token boundaries affect sequence length.",
+  "Embedding tables map token IDs to learned vectors; training shapes representations through the objective.",
+  "Sinusoidal encodings add position signals; RoPE rotates query/key pairs; ALiBi biases attention by distance.",
+  "Attention computes softmax(QKᵀ/√d) times V. The scale limits large dot products and softmax saturation.",
+  "MHA uses separate heads; MQA shares key/value heads; GQA groups queries; MLA compresses attention representations.",
+  "Causal masks block future tokens; padding masks ignore padding; sliding windows restrict attention to local positions.",
+  "Residual connections preserve signal paths; feed-forward networks transform each position; normalization stabilizes activations.",
+  "LayerNorm centers and scales; RMSNorm scales by root mean square without centering.",
+  "ReLU clips negatives; GELU smoothly gates values; SwiGLU combines a SiLU gate with a separate projection.",
+  "Encoders process input bidirectionally; decoders generate causally; encoder-decoder models use cross-attention.",
+  "MoE routers select experts for tokens; load balancing prevents overloaded experts and wasted capacity.",
+  "Causal LM predicts next tokens; masked LM predicts hidden tokens; contrastive objectives separate positive and negative representations.",
+  "Logits are unnormalized scores; softmax produces probabilities; beam search retains multiple candidate sequences.",
+  "Sparse attention reduces attended pairs; position scaling extends usable ranges but requires quality validation.",
+  "Vision encoders produce visual features; projectors align them with language representations; cross-attention can fuse modalities.",
+  "State-space models update compressed sequence state; Mamba uses selective state updates rather than full attention.",
+  "Inspect activations and probes to study representations; attention weights alone do not establish causal explanations.",
+  "Hybrid architectures combine attention and state-space or linear mechanisms. Compare memory, throughput and quality on realistic lengths."
+];

@@ -1,0 +1,3 @@
+import {lab} from '../common/simulation/lab.js';
+export const primary = {title:'Ring AllReduce communication',nodes:['Gradients','Split','ReduceScatter','AllGather','Update'],label:'GPU count',min:2,max:16,value:4,calc:v=>`Ring steps: ${2*(v-1)}; bytes per GPU: ${(2*(v-1)/v*1024).toFixed(1)} MiB for a 1 GiB gradient (idealized).`};
+export const additional = [lab('Pipeline bubble estimate','Microbatches',1,32,8,['Stages','Schedule','Utilization'],v=>`Idealized utilization: ${(100*v/(v+3)).toFixed(2)}% for four equal stages and simple fill/drain schedule.`),lab('Parameter sharding','Ranks',1,16,4,['Weights','Shard','Gather'],v=>`Per-rank parameter storage: ${(16/v).toFixed(2)} GiB for 16 GiB weights; temporary gathers omitted.`)];

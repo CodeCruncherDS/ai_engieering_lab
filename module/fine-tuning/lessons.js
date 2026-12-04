@@ -1,0 +1,23 @@
+export default [
+  "Pretraining learns broad representations; transfer adapts them to tasks; continued pretraining uses additional domain text.",
+  "Loss measures prediction error; backpropagation computes gradients; optimizers update trainable parameters.",
+  "Instruction examples pair prompts and responses; chat templates serialize roles; preference pairs compare responses to the same prompt.",
+  "Deduplicate and check benchmark contamination; synthetic data needs quality filters and representative coverage.",
+  "Full tuning updates all or selected weights; freezing reduces trainable state but may limit adaptation.",
+  "SFT minimizes supervised token prediction loss on desired responses, often masking prompt tokens.",
+  "PEFT trains a small subset of parameters; adapters add modules, prefix tuning learns attention prefixes and IA3 learns scaling vectors.",
+  "LoRA adds a scaled low-rank product BA to frozen weights. Rank controls capacity; alpha controls scaling; merging folds updates into compatible weights.",
+  "QLoRA trains adapters over a quantized frozen base; NF4 represents weights and double quantization compresses quantization constants.",
+  "DoRA separates magnitude and direction; AdaLoRA allocates rank adaptively; rsLoRA changes rank scaling; LoRA+ uses differing learning rates.",
+  "Preference methods optimize chosen versus rejected responses using different objectives and reference-model assumptions. Evaluate length bias.",
+  "RLHF uses human preferences, RLAIF uses AI feedback; PPO constrains policy updates and GRPO uses group-relative rewards.",
+  "RLVR uses automatically verifiable rewards; rejection sampling retains successful candidates. Avoid reward hacking and test generalization.",
+  "Distillation transfers teacher behavior through logits or generated responses; student capacity and data quality limit fidelity.",
+  "Learning-rate schedules control update size; gradient accumulation increases effective batch size without retaining all microbatch activations.",
+  "Mixed precision reduces memory and compute; activation checkpointing recomputes intermediates during backward pass.",
+  "FSDP and DeepSpeed shard training state. Quantized adapters require compatible distributed configurations.",
+  "PEFT and TRL provide adaptation and post-training primitives; other frameworks package training workflows. Pin versions and inspect defaults.",
+  "Evaluate held-out tasks, general capabilities and safety to detect overfitting and catastrophic forgetting.",
+  "Serve adapters separately for multiple tasks or merge compatible adapters. Benchmark switching overhead and quality.",
+  "On-policy distillation uses student-generated trajectories for teacher supervision; multimodal alignment must preserve modality-specific capabilities."
+];

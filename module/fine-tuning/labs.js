@@ -1,0 +1,3 @@
+import {lab} from '../common/simulation/lab.js';
+export const primary = {title:'LoRA parameter budget',nodes:['Base weights','Adapter A','Adapter B','Forward','Loss','Update'],label:'Adapter rank',min:1,max:128,value:16,calc:v=>`Trainable parameters: ${(v*8192).toLocaleString()} vs ${(4096**2).toLocaleString()} full weights (${(100*v*8192/4096**2).toFixed(2)}%). One 4096×4096 matrix.`};
+export const additional = [lab('Gradient descent','Learning rate × 100',1,100,20,['Weight','Gradient','Update'],(v,s)=>`Weight: ${(4*(1-2*v/100)**s).toFixed(5)} for loss w², initial w=4.`),lab('Effective batch size','Accumulation steps',1,32,8,['Microbatch','Accumulate','Update'],v=>`Effective batch: ${4*2*v} samples (microbatch 4, 2 data-parallel ranks).`)];

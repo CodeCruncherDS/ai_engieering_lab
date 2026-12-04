@@ -1,0 +1,197 @@
+export default {
+  "name": "MLOps",
+  "id": "mlops",
+  "source": "https://ml-ops.org/",
+  "topics": [
+    {
+      "title": "Data validation",
+      "concepts": [
+        "schema",
+        "leakage",
+        "missing values"
+      ]
+    },
+    {
+      "title": "Data engineering",
+      "concepts": [
+        "ETL",
+        "ELT",
+        "CDC",
+        "streaming",
+        "contracts"
+      ]
+    },
+    {
+      "title": "Data versioning",
+      "concepts": [
+        "DVC",
+        "snapshots",
+        "lineage"
+      ]
+    },
+    {
+      "title": "Feature engineering",
+      "concepts": [
+        "transformations",
+        "selection"
+      ]
+    },
+    {
+      "title": "Feature stores",
+      "concepts": [
+        "Feast",
+        "online/offline",
+        "point-in-time joins"
+      ]
+    },
+    {
+      "title": "Experimentation",
+      "concepts": [
+        "reproducibility",
+        "hyperparameters"
+      ]
+    },
+    {
+      "title": "Training",
+      "concepts": [
+        "scheduled",
+        "incremental",
+        "distributed"
+      ]
+    },
+    {
+      "title": "Orchestration",
+      "concepts": [
+        "Airflow",
+        "Kubeflow",
+        "Prefect",
+        "Dagster",
+        "Argo"
+      ]
+    },
+    {
+      "title": "Packaging",
+      "concepts": [
+        "ONNX",
+        "wheels",
+        "containers"
+      ]
+    },
+    {
+      "title": "Registry",
+      "concepts": [
+        "versions",
+        "aliases",
+        "promotion"
+      ]
+    },
+    {
+      "title": "Serving",
+      "concepts": [
+        "batch",
+        "online",
+        "async",
+        "edge"
+      ]
+    },
+    {
+      "title": "Deployment",
+      "concepts": [
+        "canary",
+        "shadow",
+        "blue-green",
+        "champion-challenger"
+      ]
+    },
+    {
+      "title": "CI/CD/CT",
+      "concepts": [
+        "integration",
+        "delivery",
+        "training"
+      ]
+    },
+    {
+      "title": "Monitoring",
+      "concepts": [
+        "data drift",
+        "concept drift",
+        "prediction drift"
+      ]
+    },
+    {
+      "title": "Observability",
+      "concepts": [
+        "logs",
+        "metrics",
+        "traces",
+        "SLOs"
+      ]
+    },
+    {
+      "title": "Evaluation",
+      "concepts": [
+        "A/B testing",
+        "offline and online"
+      ]
+    },
+    {
+      "title": "Infrastructure",
+      "concepts": [
+        "Terraform",
+        "Docker",
+        "Kubernetes",
+        "serverless"
+      ]
+    },
+    {
+      "title": "Security",
+      "concepts": [
+        "IAM",
+        "RBAC",
+        "secrets",
+        "supply chain"
+      ]
+    },
+    {
+      "title": "Governance",
+      "concepts": [
+        "model cards",
+        "approvals",
+        "audit"
+      ]
+    },
+    {
+      "title": "Cloud",
+      "concepts": [
+        "SageMaker",
+        "Vertex AI",
+        "Azure ML",
+        "Databricks"
+      ]
+    },
+    {
+      "title": "Reliability",
+      "concepts": [
+        "retries",
+        "idempotency",
+        "disaster recovery"
+      ]
+    },
+    {
+      "title": "Optimization",
+      "concepts": [
+        "autoscaling",
+        "FinOps"
+      ]
+    },
+    {
+      "title": "Emerging",
+      "concepts": [
+        "GitOps",
+        "policy as code",
+        "remediation"
+      ]
+    }
+  ]
+};

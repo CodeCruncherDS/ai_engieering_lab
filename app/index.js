@@ -1,6 +1,6 @@
-import {scene} from './animation.js';import {cases} from './cases.js';
-import {sections} from './lessons.js';import foundations from './foundations.js';import {extraLabs} from './labs-extra.js';
-import curriculum from './curriculum.js';import {labs} from './engine.js';
+import {scene} from '../module/common/animation/scene.js';
+import foundations from '../module/foundations/index.js';
+import {curriculum,labs,extraLabs,sections,cases} from '../config/module-registry.js';
 const main=document.querySelector('#main'),nav=document.querySelector('#nav'),search=document.querySelector('#search');let timer;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const total=curriculum.reduce((a,d)=>a+d.topics.length,0);const concepts=curriculum.reduce((a,d)=>a+d.topics.reduce((b,t)=>b+t.concepts.length,0),0);

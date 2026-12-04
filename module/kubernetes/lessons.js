@@ -1,0 +1,23 @@
+export default [
+  "OCI defines container formats; images contain layers; namespaces isolate views and cgroups constrain resources. Containers share a host kernel.",
+  "The API server exposes cluster state, etcd persists it, scheduler assigns pods and kubelet reconciles containers on nodes.",
+  "Pods are scheduling units; Deployments manage ReplicaSets; StatefulSets provide stable identities; DaemonSets run on eligible nodes.",
+  "Jobs run tasks to completion; CronJobs schedule Jobs. Make tasks idempotent because execution may repeat.",
+  "Services provide stable endpoints; DNS resolves names; CNI configures networking; ingress and Gateway API route traffic.",
+  "PVs represent storage, PVCs request it and CSI drivers integrate storage systems. Access modes and topology constrain placement.",
+  "ConfigMaps store nonsecret configuration; Secrets need encryption and restricted access, not merely base64 encoding.",
+  "Affinity attracts or repels placement; taints repel pods unless tolerated. Requests and constraints determine feasible nodes.",
+  "Requests inform scheduling; limits constrain usage; quotas cap namespace consumption. Memory limit violations can cause termination.",
+  "HPA changes replica count; VPA adjusts resource recommendations; KEDA uses event metrics; Karpenter provisions nodes.",
+  "Readiness controls traffic eligibility, liveness triggers restarts, startup probes protect slow startup. Disruption budgets constrain voluntary eviction.",
+  "RBAC authorizes API operations; service accounts identify workloads; network policies restrict traffic when supported by the CNI.",
+  "Helm packages templates; Kustomize applies overlays; Argo CD and Flux reconcile Git-defined desired state.",
+  "Prometheus collects metrics, Grafana visualizes them and OpenTelemetry instruments signals. Correlate events with workload changes.",
+  "Service meshes manage service-to-service traffic and identity; mTLS authenticates and encrypts connections. Consider operational overhead.",
+  "CRDs extend the API; controllers reconcile desired and actual state; operators encode domain-specific operational logic.",
+  "Device plugins advertise accelerators; MIG partitions supported GPUs; GPU Operator manages GPU software components.",
+  "Kubeflow orchestrates ML workflows, KServe serves models and Ray distributes computation. Verify resource and networking requirements.",
+  "EKS, GKE and AKS manage control planes with provider-specific networking, identity and node options.",
+  "Inspect events, pod status and logs. OOMKilled suggests memory pressure; CrashLoopBackOff indicates repeated failure; pending pods may lack resources.",
+  "Inference-aware gateways and GPU-aware scaling aim to route and allocate scarce accelerators using workload-specific signals."
+];
