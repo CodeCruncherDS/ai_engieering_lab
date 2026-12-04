@@ -1,0 +1,3 @@
+import {lab} from '../common/simulation/lab.js';
+export const primary = {title:'Horizontal pod autoscaling',nodes:['Request','Service','Deployment','Pods','Metrics','HPA'],label:'Observed CPU utilization (%)',min:10,max:200,value:90,calc:v=>`Desired replicas: ${Math.min(10,Math.max(1,Math.ceil(3*v/60)))} (3 current replicas, target 60%, bounds 1–10; stabilization omitted).`};
+export const additional = [lab('Resource scheduling','CPU request (millicores)',100,2000,500,['Node','Request','Schedule'],v=>`Pods fitting: ${Math.floor(4000/v)} on a node with 4000m available CPU; memory omitted.`),lab('Rolling deployment budget','Maximum surge pods',0,5,2,['Old','Surge','Replace'],v=>`Maximum concurrent pods: ${10+v} for 10 desired replicas; termination overlap omitted.`)];

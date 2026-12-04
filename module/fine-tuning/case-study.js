@@ -1,0 +1,1 @@
+export default ['Domain instruction adaptation','A base model fails to follow specialist output formats.','Curate instruction pairs; split by source; train LoRA; compare with base model and prompt-only baseline.','Evaluate format compliance, held-out quality and catastrophic forgetting.'];

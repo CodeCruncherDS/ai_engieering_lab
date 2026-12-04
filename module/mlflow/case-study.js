@@ -1,0 +1,1 @@
+export default ['Governed model promotion','Teams need reproducible releases across environments.','Log code, data, metrics and signature; register immutable versions; validate candidate; update champion alias after approval.','Audit alias changes and exercise rollback; verify artifact availability.'];

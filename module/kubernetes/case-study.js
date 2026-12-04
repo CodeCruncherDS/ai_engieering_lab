@@ -1,0 +1,1 @@
+export default ['GPU inference cluster','Traffic spikes while GPU nodes take minutes to provision.','Set resource requests, readiness probes, queue-based scaling and warm capacity; roll out with disruption budgets.','Load-test cold starts, pending pods and node failure; track queue latency.'];

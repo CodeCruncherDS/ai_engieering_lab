@@ -1,0 +1,1 @@
+export default ['Multi-GPU model training','A model exceeds single-GPU memory.','Estimate parameter, optimizer and activation memory; shard with FSDP; profile collectives; checkpoint across ranks.','Measure throughput, communication time and recovery after rank failure.'];

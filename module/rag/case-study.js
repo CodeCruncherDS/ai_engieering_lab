@@ -1,0 +1,1 @@
+export default ['Internal policy assistant','Employees need current policy answers with access control.','Parse documents, preserve ACLs and versions, hybrid retrieve, rerank, cite source passages and abstain without evidence.','Measure recall@K, groundedness and ACL leakage with adversarial queries.'];

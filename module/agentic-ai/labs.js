@@ -1,0 +1,3 @@
+import {lab} from '../common/simulation/lab.js';
+export const primary = {title:'Agent handoff and retry',nodes:['Request','Planner','Tool','Reviewer','Approval','Response'],label:'Failed tool attempts',min:0,max:5,value:1,calc:(v,s)=>s<2?'Plan created; tool not yet invoked.':v>3?'Retry budget exhausted; escalate to human.':`Tool succeeds after ${v} failures; ${s>=4?'human approval required':'review pending'}.`};
+export const additional = [lab('Retry backoff','Retry index',0,8,3,['Failure','Wait','Retry'],v=>`Delay: ${Math.min(60,2**v)} seconds (capped exponential, no jitter).`),lab('Parallel task scheduling','Workers',1,10,3,['Queue','Workers','Join'],v=>`Makespan: ${Math.ceil(20/v)*5} seconds for 20 equal five-second tasks, no overhead.`)];
