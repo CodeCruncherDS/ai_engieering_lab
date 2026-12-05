@@ -100,7 +100,10 @@ export default {
         "batch",
         "online",
         "async",
-        "edge"
+        "edge",
+        "dynamic batching",
+        "inference optimization",
+        "multi-model serving"
       ]
     },
     {
@@ -109,7 +112,10 @@ export default {
         "canary",
         "shadow",
         "blue-green",
-        "champion-challenger"
+        "champion-challenger",
+        "rolling deployment",
+        "traffic routing",
+        "automated rollback"
       ]
     },
     {
@@ -117,7 +123,10 @@ export default {
       "concepts": [
         "integration",
         "delivery",
-        "training"
+        "training",
+        "quality gates",
+        "artifact promotion",
+        "retraining triggers"
       ]
     },
     {
@@ -125,7 +134,13 @@ export default {
       "concepts": [
         "data drift",
         "concept drift",
-        "prediction drift"
+        "prediction drift",
+        "PSI",
+        "KS test",
+        "Jensen–Shannon divergence",
+        "delayed labels",
+        "performance degradation",
+        "monitoring windows"
       ]
     },
     {
@@ -134,7 +149,12 @@ export default {
         "logs",
         "metrics",
         "traces",
-        "SLOs"
+        "SLOs",
+        "OpenTelemetry",
+        "alerting",
+        "error budgets",
+        "root-cause analysis",
+        "ML-specific observability"
       ]
     },
     {

@@ -1,0 +1,179 @@
+[
+  {
+    "topic": "serving",
+    "concepts": [
+      {
+        "id": "batch-inference",
+        "curriculumName": "batch"
+      },
+      {
+        "id": "online-inference",
+        "curriculumName": "online"
+      },
+      {
+        "id": "async-inference",
+        "curriculumName": "async"
+      },
+      {
+        "id": "edge-inference",
+        "curriculumName": "edge"
+      },
+      {
+        "id": "dynamic-batching",
+        "curriculumName": "dynamic batching"
+      },
+      {
+        "id": "inference-optimization",
+        "curriculumName": "inference optimization"
+      },
+      {
+        "id": "multi-model-serving",
+        "curriculumName": "multi-model serving"
+      }
+    ]
+  },
+  {
+    "topic": "deployment",
+    "concepts": [
+      {
+        "id": "canary",
+        "curriculumName": "canary"
+      },
+      {
+        "id": "shadow-deployment",
+        "curriculumName": "shadow"
+      },
+      {
+        "id": "blue-green",
+        "curriculumName": "blue-green"
+      },
+      {
+        "id": "champion-challenger",
+        "curriculumName": "champion-challenger"
+      },
+      {
+        "id": "rolling-deployment",
+        "curriculumName": "rolling deployment"
+      },
+      {
+        "id": "traffic-routing",
+        "curriculumName": "traffic routing"
+      },
+      {
+        "id": "automated-rollback",
+        "curriculumName": "automated rollback"
+      }
+    ]
+  },
+  {
+    "topic": "ci-cd-ct",
+    "concepts": [
+      {
+        "id": "continuous-integration",
+        "curriculumName": "integration"
+      },
+      {
+        "id": "continuous-delivery",
+        "curriculumName": "delivery"
+      },
+      {
+        "id": "continuous-training",
+        "curriculumName": "training"
+      },
+      {
+        "id": "quality-gates",
+        "curriculumName": "quality gates"
+      },
+      {
+        "id": "artifact-promotion",
+        "curriculumName": "artifact promotion"
+      },
+      {
+        "id": "retraining-triggers",
+        "curriculumName": "retraining triggers"
+      }
+    ]
+  },
+  {
+    "topic": "monitoring",
+    "concepts": [
+      {
+        "id": "data-drift",
+        "curriculumName": "data drift"
+      },
+      {
+        "id": "concept-drift",
+        "curriculumName": "concept drift"
+      },
+      {
+        "id": "prediction-drift",
+        "curriculumName": "prediction drift"
+      },
+      {
+        "id": "population-stability-index",
+        "curriculumName": "PSI"
+      },
+      {
+        "id": "kolmogorov-smirnov",
+        "curriculumName": "KS test"
+      },
+      {
+        "id": "jensen-shannon",
+        "curriculumName": "Jensen–Shannon divergence"
+      },
+      {
+        "id": "delayed-labels",
+        "curriculumName": "delayed labels"
+      },
+      {
+        "id": "performance-degradation",
+        "curriculumName": "performance degradation"
+      },
+      {
+        "id": "monitoring-windows",
+        "curriculumName": "monitoring windows"
+      }
+    ]
+  },
+  {
+    "topic": "observability",
+    "concepts": [
+      {
+        "id": "structured-logging",
+        "curriculumName": "logs"
+      },
+      {
+        "id": "metrics",
+        "curriculumName": "metrics"
+      },
+      {
+        "id": "distributed-tracing",
+        "curriculumName": "traces"
+      },
+      {
+        "id": "slos-slis",
+        "curriculumName": "SLOs"
+      },
+      {
+        "id": "opentelemetry",
+        "curriculumName": "OpenTelemetry"
+      },
+      {
+        "id": "alerting",
+        "curriculumName": "alerting"
+      },
+      {
+        "id": "error-budgets",
+        "curriculumName": "error budgets"
+      },
+      {
+        "id": "root-cause-analysis",
+        "curriculumName": "root-cause analysis"
+      },
+      {
+        "id": "ml-observability",
+        "curriculumName": "ML-specific observability"
+      }
+    ]
+  }
+]

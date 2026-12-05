@@ -1,0 +1,14 @@
+[
+  "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning",
+  "https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html",
+  "https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.distance.jensenshannon.html",
+  "https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ks_2samp.html",
+  "https://docs.scipy.org/doc/scipy/reference/stats.html",
+  "https://kserve.github.io/website/docs/reference/crd-api",
+  "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+  "https://opentelemetry.io/docs/concepts/signals/",
+  "https://opentelemetry.io/docs/concepts/signals/traces/",
+  "https://prometheus.io/docs/concepts/metric_types/",
+  "https://scikit-learn.org/stable/modules/model_evaluation.html",
+  "https://sre.google/workbook/alerting-on-slos/"
+]

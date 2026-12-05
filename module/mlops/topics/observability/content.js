@@ -5,9 +5,14 @@ export default {
     "logs",
     "metrics",
     "traces",
-    "SLOs"
+    "SLOs",
+    "OpenTelemetry",
+    "alerting",
+    "error budgets",
+    "root-cause analysis",
+    "ML-specific observability"
   ],
-  "explanation": "Metrics quantify health, logs describe events, traces connect requests across services. Define SLOs before alert thresholds.",
+  "explanation": "Correlate model-aware logs, metrics and traces; compute SLI compliance, error budget burn, sampling and alert state.",
   "reference": "https://ml-ops.org/",
-  "status": "section-level"
+  "status": "batch-three-refined"
 };

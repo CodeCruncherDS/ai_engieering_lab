@@ -4,9 +4,12 @@ export default {
   "concepts": [
     "integration",
     "delivery",
-    "training"
+    "training",
+    "quality gates",
+    "artifact promotion",
+    "retraining triggers"
   ],
-  "explanation": "CI tests code, CD delivers approved artifacts, CT retrains on a trigger. A retrained model still needs quality and governance gates.",
+  "explanation": "Validate ML source and artifacts, automate candidate training and apply immutable release gates. This is educational content, not repository automation.",
   "reference": "https://ml-ops.org/",
-  "status": "section-level"
+  "status": "batch-three-refined"
 };

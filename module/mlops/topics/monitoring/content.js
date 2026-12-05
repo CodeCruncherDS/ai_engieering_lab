@@ -4,9 +4,15 @@ export default {
   "concepts": [
     "data drift",
     "concept drift",
-    "prediction drift"
+    "prediction drift",
+    "PSI",
+    "KS test",
+    "Jensen–Shannon divergence",
+    "delayed labels",
+    "performance degradation",
+    "monitoring windows"
   ],
-  "explanation": "Data drift changes input distributions; concept drift changes the relationship between inputs and targets. Prediction drift alone does not establish accuracy loss.",
+  "explanation": "Distinguish feature, conditional and prediction changes; calculate distribution distances and evaluate mature labels in comparable windows.",
   "reference": "https://ml-ops.org/",
-  "status": "section-level"
+  "status": "batch-three-refined"
 };
