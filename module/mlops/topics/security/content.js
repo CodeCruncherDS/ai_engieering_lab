@@ -5,9 +5,13 @@ export default {
     "IAM",
     "RBAC",
     "secrets",
-    "supply chain"
+    "supply chain",
+    "workload identity federation",
+    "network policies",
+    "artifact integrity",
+    "encryption"
   ],
-  "explanation": "IAM controls identities, RBAC grants roles, secrets must stay outside source code. Pin and scan dependencies and images.",
+  "explanation": "Evaluate least-privilege access, RBAC, secret rotation, trusted provenance, federated identity, network policy, artifact integrity and encryption controls.",
   "reference": "https://ml-ops.org/",
-  "status": "section-level"
+  "status": "batch-four-refined"
 };

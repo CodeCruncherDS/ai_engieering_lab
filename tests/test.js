@@ -8,4 +8,4 @@ import {strict as verify} from 'node:assert';
 check('animated renderer includes moving packets only during playback',()=>{const l={title:'Test',nodes:['A','B']};verify.match(scene(l,1,1,true),/animateMotion/);verify.doesNotMatch(scene(l,1,1,false),/animateMotion/);});
 check('ten production scenarios include validation criteria',()=>{verify.equal(Object.keys(cases).length,10);for(const c of Object.values(cases))verify.equal(c.length,4)});
 
-test('curriculum inventory preserved',()=>{assert.equal(curriculum.reduce((n,d)=>n+d.topics.length,0),212);assert.equal(curriculum.reduce((n,d)=>n+d.topics.reduce((s,t)=>s+t.concepts.length,0),0),660)});
+test('curriculum inventory preserved',()=>{assert.equal(curriculum.reduce((n,d)=>n+d.topics.length,0),212);assert.equal(curriculum.reduce((n,d)=>n+d.topics.reduce((s,t)=>s+t.concepts.length,0),0),678)});

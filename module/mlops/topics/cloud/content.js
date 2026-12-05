@@ -5,9 +5,10 @@ export default {
     "SageMaker",
     "Vertex AI",
     "Azure ML",
-    "Databricks"
+    "Databricks",
+    "cross-cloud architecture comparison"
   ],
-  "explanation": "Managed ML platforms provide training, registry and serving capabilities with different IAM, networking and billing models. Compare workload requirements rather than product names.",
+  "explanation": "Compare concrete MLOps lifecycle patterns on SageMaker AI, Vertex AI, Azure ML and Databricks, with explicit assumptions and portable architecture trade-offs.",
   "reference": "https://ml-ops.org/",
-  "status": "section-level"
+  "status": "batch-four-refined"
 };

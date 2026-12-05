@@ -161,7 +161,12 @@ export default {
       "title": "Evaluation",
       "concepts": [
         "A/B testing",
-        "offline and online"
+        "offline and online",
+        "classification metrics",
+        "regression metrics",
+        "calibration",
+        "statistical significance",
+        "evaluation slicing"
       ]
     },
     {
@@ -170,7 +175,11 @@ export default {
         "Terraform",
         "Docker",
         "Kubernetes",
-        "serverless"
+        "serverless",
+        "GPU scheduling",
+        "resource quotas",
+        "capacity planning",
+        "infrastructure isolation"
       ]
     },
     {
@@ -179,7 +188,11 @@ export default {
         "IAM",
         "RBAC",
         "secrets",
-        "supply chain"
+        "supply chain",
+        "workload identity federation",
+        "network policies",
+        "artifact integrity",
+        "encryption"
       ]
     },
     {
@@ -187,7 +200,11 @@ export default {
       "concepts": [
         "model cards",
         "approvals",
-        "audit"
+        "audit",
+        "model lineage",
+        "risk assessment",
+        "compliance evidence",
+        "reproducibility"
       ]
     },
     {
@@ -196,7 +213,8 @@ export default {
         "SageMaker",
         "Vertex AI",
         "Azure ML",
-        "Databricks"
+        "Databricks",
+        "cross-cloud architecture comparison"
       ]
     },
     {

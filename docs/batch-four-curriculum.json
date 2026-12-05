@@ -1,0 +1,167 @@
+[
+  {
+    "topic": "evaluation",
+    "concepts": [
+      {
+        "id": "ab-testing",
+        "curriculumName": "A/B testing"
+      },
+      {
+        "id": "offline-online-evaluation",
+        "curriculumName": "offline and online"
+      },
+      {
+        "id": "classification-metrics",
+        "curriculumName": "classification metrics"
+      },
+      {
+        "id": "regression-metrics",
+        "curriculumName": "regression metrics"
+      },
+      {
+        "id": "probability-calibration",
+        "curriculumName": "calibration"
+      },
+      {
+        "id": "statistical-significance",
+        "curriculumName": "statistical significance"
+      },
+      {
+        "id": "evaluation-slicing",
+        "curriculumName": "evaluation slicing"
+      }
+    ]
+  },
+  {
+    "topic": "infrastructure",
+    "concepts": [
+      {
+        "id": "terraform-iac",
+        "curriculumName": "Terraform"
+      },
+      {
+        "id": "docker-runtime",
+        "curriculumName": "Docker"
+      },
+      {
+        "id": "kubernetes-scheduling",
+        "curriculumName": "Kubernetes"
+      },
+      {
+        "id": "serverless-inference",
+        "curriculumName": "serverless"
+      },
+      {
+        "id": "gpu-scheduling",
+        "curriculumName": "GPU scheduling"
+      },
+      {
+        "id": "resource-quotas",
+        "curriculumName": "resource quotas"
+      },
+      {
+        "id": "capacity-planning",
+        "curriculumName": "capacity planning"
+      },
+      {
+        "id": "infrastructure-isolation",
+        "curriculumName": "infrastructure isolation"
+      }
+    ]
+  },
+  {
+    "topic": "security",
+    "concepts": [
+      {
+        "id": "iam-policy",
+        "curriculumName": "IAM"
+      },
+      {
+        "id": "rbac-policy",
+        "curriculumName": "RBAC"
+      },
+      {
+        "id": "secret-rotation",
+        "curriculumName": "secrets"
+      },
+      {
+        "id": "supply-chain",
+        "curriculumName": "supply chain"
+      },
+      {
+        "id": "workload-identity-federation",
+        "curriculumName": "workload identity federation"
+      },
+      {
+        "id": "network-policy",
+        "curriculumName": "network policies"
+      },
+      {
+        "id": "artifact-integrity",
+        "curriculumName": "artifact integrity"
+      },
+      {
+        "id": "encryption-key-policy",
+        "curriculumName": "encryption"
+      }
+    ]
+  },
+  {
+    "topic": "governance",
+    "concepts": [
+      {
+        "id": "model-cards",
+        "curriculumName": "model cards"
+      },
+      {
+        "id": "approval-workflow",
+        "curriculumName": "approvals"
+      },
+      {
+        "id": "audit-evidence",
+        "curriculumName": "audit"
+      },
+      {
+        "id": "governed-model-lineage",
+        "curriculumName": "model lineage"
+      },
+      {
+        "id": "risk-assessment",
+        "curriculumName": "risk assessment"
+      },
+      {
+        "id": "compliance-evidence",
+        "curriculumName": "compliance evidence"
+      },
+      {
+        "id": "governance-reproducibility",
+        "curriculumName": "reproducibility"
+      }
+    ]
+  },
+  {
+    "topic": "cloud",
+    "concepts": [
+      {
+        "id": "aws-sagemaker",
+        "curriculumName": "SageMaker"
+      },
+      {
+        "id": "vertex-ai",
+        "curriculumName": "Vertex AI"
+      },
+      {
+        "id": "azure-ml",
+        "curriculumName": "Azure ML"
+      },
+      {
+        "id": "databricks-uc",
+        "curriculumName": "Databricks"
+      },
+      {
+        "id": "cross-cloud-mlops",
+        "curriculumName": "cross-cloud architecture comparison"
+      }
+    ]
+  }
+]

@@ -5,7 +5,8 @@ import t3 from './feature-engineering/index.js';
 import t5 from './feature-stores/index.js';
 import batchTwo from '../batch-two.js';
 import batchThree from '../batch-three.js';
-export const concepts=[...t0,...t1,...t2,...t3,...t5,...batchTwo,...batchThree];
+import batchFour from '../batch-four.js';
+export const concepts=[...t0,...t1,...t2,...t3,...t5,...batchTwo,...batchThree,...batchFour];
 
 import l0 from './data-validation/content.js';
 import l1 from './data-engineering/content.js';

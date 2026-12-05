@@ -5,9 +5,13 @@ export default {
     "Terraform",
     "Docker",
     "Kubernetes",
-    "serverless"
+    "serverless",
+    "GPU scheduling",
+    "resource quotas",
+    "capacity planning",
+    "infrastructure isolation"
   ],
-  "explanation": "Terraform declares infrastructure; containers package processes; Kubernetes reconciles workloads; serverless services abstract server management.",
+  "explanation": "Manage reproducible infrastructure, container limits, placement, serverless concurrency, accelerators, quotas, capacity and tenant isolation.",
   "reference": "https://ml-ops.org/",
-  "status": "section-level"
+  "status": "batch-four-refined"
 };
