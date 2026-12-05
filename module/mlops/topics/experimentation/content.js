@@ -3,9 +3,11 @@ export default {
   "title": "Experimentation",
   "concepts": [
     "reproducibility",
-    "hyperparameters"
+    "hyperparameters",
+    "experiment tracking",
+    "cross-validation"
   ],
-  "explanation": "Log parameters, metrics, code revision, dataset version and artifacts. Compare trials on a consistent validation split.",
+  "explanation": "Capture immutable training inputs and lineage, track comparable trial evidence, search hyperparameters within resource budgets, and validate using leakage-safe cross-validation and temporal splits.",
   "reference": "https://ml-ops.org/",
-  "status": "section-level"
+  "status": "batch-two-refined"
 };

@@ -1,0 +1,13 @@
+import {round,num,int,array,choice,clone,frame,result,rng,shuffled,fingerprint,mean,samples,mse,grad,train,fitSlope,dagFrame,schedule,timeline} from '../../../../../../common/simulation/training.js';
+export const defaults={
+  "strategy": "random",
+  "budget": 8,
+  "seed": 42,
+  "beta": 1.5
+};
+export const alternate={
+  "strategy": "bayesian"
+};
+export function run(p=defaults){
+const strategy=choice(p.strategy,['grid','random','bayesian']),budget=int(p.budget,2,25),seed=int(p.seed,0,4294967295),beta=num(p.beta,0,5);const points=Array.from({length:25},(_,i)=>[i%5,Math.floor(i/5)]);const loss=([x,y])=>round(.15+.045*(x-3)**2+.025*(y-1)**2+.018*Math.sin(x*2+y),5);const kernel=(a,b)=>Math.exp(-((a[0]-b[0])**2+(a[1]-b[1])**2)/4);function solve(A,b){const M=A.map((row,i)=>[...row,b[i]]),n=M.length;for(let i=0;i<n;i++){let j=i;for(let k=i+1;k<n;k++)if(Math.abs(M[k][i])>Math.abs(M[j][i]))j=k;[M[i],M[j]]=[M[j],M[i]];const d=M[i][i];for(let k=i;k<=n;k++)M[i][k]/=d;for(let h=0;h<n;h++)if(h!==i){const f=M[h][i];for(let k=i;k<=n;k++)M[h][k]-=f*M[i][k]}}return M.map(r=>r[n])};let remaining=strategy==='random'?shuffled(points,seed):[...points],seen=[],curve=[],best=Infinity;const snap=(title,caption)=>frame(title,['LR index','Regularization index','Loss','Trial'],seen.map((q,i)=>[...q,loss(q),i+1]),'surface',caption,{points:points.map(q=>({x:q[0],y:q[1],loss:loss(q),tested:seen.some(s=>s[0]===q[0]&&s[1]===q[1])})),best:seen.length?seen.reduce((a,b)=>loss(a)<loss(b)?a:b):null});const frames=[snap('Search space','Faint cells are not evaluated. The axes are indices of log-spaced hyperparameters.')];for(let t=0;t<budget;t++){let idx=0;if(strategy==='bayesian'){if(t===0)idx=Math.floor(rng(seed)()*remaining.length);else{const K=seen.map((a,i)=>seen.map((b,j)=>kernel(a,b)+(i===j?.001:0))),alpha=solve(K,seen.map(a=>loss(a)-.4));let value=Infinity;remaining.forEach((q,i)=>{const k=seen.map(a=>kernel(a,q)),mu=.4+k.reduce((s,x,j)=>s+x*alpha[j],0),v=solve(K,k),sd=Math.sqrt(Math.max(0,1-k.reduce((s,x,j)=>s+x*v[j],0))),acq=mu-beta*sd;if(acq<value){value=acq;idx=i}})}}const [q]=remaining.splice(idx,1);seen.push(q);best=Math.min(best,loss(q));curve.push([t+1,best]);if(t===0||t===Math.floor(budget/2)||t===budget-1)frames.push(snap('Trial '+(t+1),strategy==='bayesian'?'Surrogate acquisition selected an unevaluated configuration.':'Evaluate the next configuration under the chosen fixed-budget policy.'))}frames.push(frame('Best validation loss so far',['Trial','Best loss'],curve,'line','A lower validation loss is preferred; an untouched test set remains necessary.'));return result(frames,{strategy,budget,bestLoss:best,regret:round(best-Math.min(...points.map(loss)),5),uniqueTrials:seen.length});
+}

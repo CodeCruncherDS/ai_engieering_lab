@@ -4,9 +4,11 @@ export default {
   "concepts": [
     "scheduled",
     "incremental",
-    "distributed"
+    "distributed",
+    "checkpointing",
+    "early stopping"
   ],
-  "explanation": "Scheduled training runs on a cadence; incremental training updates existing state; distributed training partitions computation. Validate before promotion.",
+  "explanation": "Coordinate data readiness and training triggers, adapt incrementally, aggregate distributed gradients correctly, recover consistent checkpoints, and select checkpoints with early stopping.",
   "reference": "https://ml-ops.org/",
-  "status": "section-level"
+  "status": "batch-two-refined"
 };

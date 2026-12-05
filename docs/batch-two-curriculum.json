@@ -1,0 +1,152 @@
+[
+  {
+    "topic": "experimentation",
+    "concepts": [
+      {
+        "id": "reproducibility",
+        "curriculumName": "reproducibility",
+        "title": "Reproducibility"
+      },
+      {
+        "id": "hyperparameters",
+        "curriculumName": "hyperparameters",
+        "title": "Hyperparameter optimization"
+      },
+      {
+        "id": "experiment-tracking",
+        "curriculumName": "experiment tracking",
+        "title": "Experiment tracking and run comparison"
+      },
+      {
+        "id": "cross-validation",
+        "curriculumName": "cross-validation",
+        "title": "Cross-validation and temporal evaluation"
+      }
+    ]
+  },
+  {
+    "topic": "training",
+    "concepts": [
+      {
+        "id": "scheduled-training",
+        "curriculumName": "scheduled",
+        "title": "Scheduled training"
+      },
+      {
+        "id": "incremental-training",
+        "curriculumName": "incremental",
+        "title": "Incremental training"
+      },
+      {
+        "id": "distributed-training",
+        "curriculumName": "distributed",
+        "title": "Distributed data-parallel training"
+      },
+      {
+        "id": "checkpointing",
+        "curriculumName": "checkpointing",
+        "title": "Checkpointing and fault recovery"
+      },
+      {
+        "id": "early-stopping",
+        "curriculumName": "early stopping",
+        "title": "Early stopping and model selection"
+      }
+    ]
+  },
+  {
+    "topic": "orchestration",
+    "concepts": [
+      {
+        "id": "airflow",
+        "curriculumName": "Airflow",
+        "title": "Apache Airflow"
+      },
+      {
+        "id": "kubeflow",
+        "curriculumName": "Kubeflow",
+        "title": "Kubeflow Pipelines"
+      },
+      {
+        "id": "prefect",
+        "curriculumName": "Prefect",
+        "title": "Prefect"
+      },
+      {
+        "id": "dagster",
+        "curriculumName": "Dagster",
+        "title": "Dagster"
+      },
+      {
+        "id": "argo",
+        "curriculumName": "Argo",
+        "title": "Argo Workflows"
+      }
+    ]
+  },
+  {
+    "topic": "packaging",
+    "concepts": [
+      {
+        "id": "onnx",
+        "curriculumName": "ONNX",
+        "title": "ONNX model graphs and runtime compatibility"
+      },
+      {
+        "id": "wheels",
+        "curriculumName": "wheels",
+        "title": "Python wheels and binary compatibility"
+      },
+      {
+        "id": "containers",
+        "curriculumName": "containers",
+        "title": "Containers, image layers and build caching"
+      },
+      {
+        "id": "serialization",
+        "curriculumName": "serialization",
+        "title": "Model serialization and artifact integrity"
+      },
+      {
+        "id": "model-signatures",
+        "curriculumName": "model signatures",
+        "title": "Model signatures and input contracts"
+      },
+      {
+        "id": "dependency-management",
+        "curriculumName": "dependency management",
+        "title": "Dependency locking and environment compatibility"
+      }
+    ]
+  },
+  {
+    "topic": "registry",
+    "concepts": [
+      {
+        "id": "model-versions",
+        "curriculumName": "versions",
+        "title": "Registered models and immutable versions"
+      },
+      {
+        "id": "model-aliases",
+        "curriculumName": "aliases",
+        "title": "Aliases, pinned references and runtime resolution"
+      },
+      {
+        "id": "model-promotion",
+        "curriculumName": "promotion",
+        "title": "Governed model promotion and quality gates"
+      },
+      {
+        "id": "model-rollback",
+        "curriculumName": "rollback",
+        "title": "Rollback and runtime reconciliation"
+      },
+      {
+        "id": "registry-governance",
+        "curriculumName": "registry governance",
+        "title": "Registry governance, permissions and Unity Catalog"
+      }
+    ]
+  }
+]

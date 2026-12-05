@@ -48,7 +48,9 @@ export default {
       "title": "Experimentation",
       "concepts": [
         "reproducibility",
-        "hyperparameters"
+        "hyperparameters",
+        "experiment tracking",
+        "cross-validation"
       ]
     },
     {
@@ -56,7 +58,9 @@ export default {
       "concepts": [
         "scheduled",
         "incremental",
-        "distributed"
+        "distributed",
+        "checkpointing",
+        "early stopping"
       ]
     },
     {
@@ -74,7 +78,10 @@ export default {
       "concepts": [
         "ONNX",
         "wheels",
-        "containers"
+        "containers",
+        "serialization",
+        "model signatures",
+        "dependency management"
       ]
     },
     {
@@ -82,7 +89,9 @@ export default {
       "concepts": [
         "versions",
         "aliases",
-        "promotion"
+        "promotion",
+        "rollback",
+        "registry governance"
       ]
     },
     {
