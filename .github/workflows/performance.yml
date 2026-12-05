@@ -50,11 +50,13 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: '22' 
+      - run: node scripts/check-source.mjs
       - run: npm install --prefix "$RUNNER_TEMP/lab-perf" --no-audit --no-fund --ignore-scripts --save-exact lighthouse@12.5.1
       - run: |
           node scripts/serve.mjs &
           trap 'kill $!' EXIT
-          for i in {1..30}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          for _ in {1..30}; do curl -fsS http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          curl -fsS http://127.0.0.1:4173/ >/dev/null
           node scripts/performance.mjs "$RUNNER_TEMP/lab-perf/node_modules/lighthouse/cli/index.js"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
