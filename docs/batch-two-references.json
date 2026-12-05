@@ -1,0 +1,116 @@
+{
+  "checked": "2026-12-05",
+  "method": "Official documentation search results checked for relevance. Examples are educational and require the specified libraries and an environment before execution. No vendor integrations executed.",
+  "concepts": {
+    "reproducibility": [
+      "https://docs.pytorch.org/docs/main/generated/torch.use_deterministic_algorithms.html",
+      "https://mlflow.org/docs/latest/ml/tracking"
+    ],
+    "hyperparameters": [
+      "https://scikit-learn.org/stable/modules/grid_search",
+      "https://scikit-learn.org/stable/modules/gaussian_process.html"
+    ],
+    "experiment-tracking": [
+      "https://mlflow.org/docs/latest/ml/tracking",
+      "https://mlflow.org/docs/latest/model-registry/"
+    ],
+    "cross-validation": [
+      "https://scikit-learn.org/stable/modules/cross_validation",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html"
+    ],
+    "scheduled-training": [
+      "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/",
+      "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html"
+    ],
+    "incremental-training": [
+      "https://scikit-learn.org/stable/glossary.html?highlight=accuracy",
+      "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.SGDRegressor.html"
+    ],
+    "distributed-training": [
+      "https://docs.pytorch.org/docs/main/notes/ddp.html",
+      "https://docs.pytorch.org/docs/main/generated/torch.nn.parallel.DistributedDataParallel.html"
+    ],
+    "checkpointing": [
+      "https://docs.pytorch.org/docs/stable/distributed.checkpoint.html",
+      "https://docs.pytorch.org/tutorials/recipes/distributed_checkpoint_recipe.html"
+    ],
+    "early-stopping": [
+      "https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.GradientBoostingRegressor.html",
+      "https://docs.pytorch.org/docs/stable/distributed.checkpoint.html"
+    ],
+    "airflow": [
+      "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/",
+      "https://airflow.apache.org/docs/apache-airflow/stable/concepts/dags.html",
+      "https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/backfill.html"
+    ],
+    "kubeflow": [
+      "https://www.kubeflow.org/docs/components/pipelines/overview/",
+      "https://www.kubeflow.org/docs/components/pipelines/user-guides/core-functions/caching/",
+      "https://www.kubeflow.org/docs/components/pipelines/user-guides/data-handling/artifacts/"
+    ],
+    "prefect": [
+      "https://docs.prefect.io/v3/concepts/tasks",
+      "https://docs.prefect.io/v3/concepts/states",
+      "https://docs.prefect.io/v3/concepts/workers"
+    ],
+    "dagster": [
+      "https://dagster.io/docs/api/dagster/assets",
+      "https://dagster.io/docs/api/dagster/execution",
+      "https://docs.dagster.io/guides/build/partitions-and-backfills/partitioning-assets"
+    ],
+    "argo": [
+      "https://argoproj.github.io/argo-workflows/walk-through/dag/",
+      "https://argoproj.github.io/argo-workflows/synchronization/",
+      "https://argo-workflows.readthedocs.io/en/latest/parallelism/"
+    ],
+    "onnx": [
+      "https://onnx.ai/onnx/intro/concepts.html",
+      "https://onnx.ai/onnx/intro/",
+      "https://scikit-learn.org/stable/model_persistence"
+    ],
+    "wheels": [
+      "https://packaging.python.org/en/latest/specifications/platform-compatibility-tags/",
+      "https://packaging.python.org/en/latest/specifications/binary-distribution-format/"
+    ],
+    "containers": [
+      "https://docs.docker.com/build/cache/",
+      "https://docs.docker.com/build/cache/optimize",
+      "https://docs.docker.com/learn/content/how-image-layers-and-the-build-cache-work/"
+    ],
+    "serialization": [
+      "https://scikit-learn.org/stable/model_persistence",
+      "https://mlflow.org/docs/latest/ml/model/"
+    ],
+    "model-signatures": [
+      "https://mlflow.org/docs/latest/ml/model/signatures/",
+      "https://mlflow.org/docs/latest/ml/model/"
+    ],
+    "dependency-management": [
+      "https://packaging.python.org/en/latest/specifications/core-metadata/",
+      "https://mlflow.org/docs/latest/ml/model/dependencies/"
+    ],
+    "model-versions": [
+      "https://mlflow.org/docs/latest/model-registry/",
+      "https://mlflow.org/docs/latest/ml/model-registry/workflow",
+      "https://docs.databricks.com/gcp/en/machine-learning/manage-model-lifecycle/"
+    ],
+    "model-aliases": [
+      "https://mlflow.org/docs/latest/model-registry/",
+      "https://mlflow.org/docs/latest/ml/model-registry/workflow/",
+      "https://docs.databricks.com/gcp/en/machine-learning/manage-model-lifecycle/migrate-to-uc"
+    ],
+    "model-promotion": [
+      "https://mlflow.org/docs/latest/ml/model-registry/workflow/",
+      "https://docs.databricks.com/gcp/en/machine-learning/manage-model-lifecycle/"
+    ],
+    "model-rollback": [
+      "https://mlflow.org/docs/latest/ml/model-registry/workflow/",
+      "https://docs.databricks.com/gcp/en/machine-learning/manage-model-lifecycle/"
+    ],
+    "registry-governance": [
+      "https://docs.databricks.com/gcp/en/machine-learning/manage-model-lifecycle/",
+      "https://docs.databricks.com/gcp/en/machine-learning/manage-model-lifecycle/migrate-to-uc",
+      "https://mlflow.org/docs/latest/ml/model-registry/workflow/"
+    ]
+  }
+}

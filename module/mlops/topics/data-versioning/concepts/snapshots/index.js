@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "snapshots",
   "topic": "Data versioning",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Changed records in 10000: "+String(v*100);
+c.sections.splice(1,0,{"title": "Isolation, retention and rollback", "text": "Transactional tables publish metadata identifying a consistent set of files. Readers pin a snapshot while writers create new versions. Time travel requires both historical metadata and retained data files. Restoring an old version can create a new commit rather than erase history. Distinguish version pinning from disaster recovery: a table snapshot is not an independently protected backup. The example models logical keyed rows, not Delta\u2019s physical log, file compaction or concurrency protocol."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://docs.databricks.com/aws/en/tables/history"];
 export default c;

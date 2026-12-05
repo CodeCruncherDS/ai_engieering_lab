@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "elt",
   "topic": "Data engineering",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Remaining events: "+String(10000-v*100);
+c.sections.splice(1,0,{"title": "Incremental aggregate correctness", "text": "Preserve raw events and define the output grain before designing incremental SQL. A filter on event time is not necessarily safe for late arrivals; use ingestion offsets or a lookback interval and recompute affected keys. For an aggregate, replace the affected aggregate or merge sufficient statistics; blindly appending grouped results duplicates counts. Rebuild downstream tables when transformation logic changes. The lab calculates only the selected interval, not a full incremental warehouse merge."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://docs.getdbt.com/docs/build/incremental-models-overview"];
 export default c;

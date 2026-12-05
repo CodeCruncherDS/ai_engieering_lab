@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "etl",
   "topic": "Data engineering",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Accepted rows: "+String(10000-v*100);
+c.sections.splice(1,0,{"title": "Transactional boundaries", "text": "Choose a stable extraction interval and durable watermark. Stage output, validate, then commit using an atomic partition replacement or keyed merge. A retry must reproduce the same logical output, even if it repeats physical writes. Version currency conversion tables and transformation code. Deduplicate using a source sequence or timestamp with a deterministic tie-breaker. In production the checkpoint and sink commit need coordination; otherwise replay must be harmless."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://airflow.apache.org/docs/apache-airflow/stable/best-practices.html"];
 export default c;

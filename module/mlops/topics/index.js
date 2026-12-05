@@ -2,9 +2,12 @@ import t0 from './data-validation/index.js';
 import t1 from './data-engineering/index.js';
 import t2 from './data-versioning/index.js';
 import t3 from './feature-engineering/index.js';
-import t4 from './deployment/index.js';
 import t5 from './feature-stores/index.js';
-export const concepts=[...t0,...t1,...t2,...t3,...t4,...t5];
+import batchTwo from '../batch-two.js';
+import batchThree from '../batch-three.js';
+import batchFour from '../batch-four.js';
+import batchFive from '../batch-five.js';
+export const concepts=[...t0,...t1,...t2,...t3,...t5,...batchTwo,...batchThree,...batchFour,...batchFive];
 
 import l0 from './data-validation/content.js';
 import l1 from './data-engineering/content.js';

@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "lineage",
   "topic": "Data versioning",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Affected downstream jobs (2 per partition, 100 partitions): "+String(v*2);
+c.sections.splice(1,0,{"title": "Graph semantics and impact analysis", "text": "A job is a reusable processing definition; a run is a specific execution; datasets identify persistent inputs and outputs. Capture run IDs and dataset versions to distinguish historical and current dependency graphs. Reachability supports blast-radius analysis, but does not prove all reachable consumers used the defective partition. Use column and partition metadata to narrow impact. A visited set prevents cycles from causing unbounded traversal."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://openlineage.io/docs/spec/object-model/"];
 export default c;

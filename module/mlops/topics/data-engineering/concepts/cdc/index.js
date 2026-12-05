@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "cdc",
   "topic": "Data engineering",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Backlog after 60 seconds: "+String(v*60);
+c.sections.splice(1,0,{"title": "Ordering and recovery", "text": "CDC differs from polling because committed log records carry change metadata. Snapshot consistency, transaction boundaries and connector offsets determine when streaming starts. Per-key ordering can be maintained with partitioning; a global order is not guaranteed across partitions. Sink upserts and deletes should tolerate replay. The lab assumes one monotonically ordered partition, and deliberately skips offsets already committed. A production consumer must handle offset gaps, schema changes, and multiple partitions independently."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://debezium.io/documentation/reference/3.3/tutorial.html"];
 export default c;

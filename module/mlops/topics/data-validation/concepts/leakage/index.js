@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "leakage",
   "topic": "Data validation",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Leaked rows: "+String(v*100);
+c.sections.splice(1,0,{"title": "Temporal and entity boundaries", "text": "Define prediction time, label horizon, source event time and availability time separately. Purge training labels whose observation horizon overlaps a validation boundary. For repeated customers use group-based splitting when evaluating unseen entities; use chronological splitting when predicting future behavior of existing entities. Fit scalers, encoders, selectors and imputers within the training fold. A high validation score is not proof of leakage; investigate suspicious proxies with ablation and compare online performance."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://scikit-learn.org/stable/common_pitfalls.html"];
 export default c;

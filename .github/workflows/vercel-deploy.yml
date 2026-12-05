@@ -1,0 +1,172 @@
+name: Vercel deployment
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: vercel-production
+  cancel-in-progress: false
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+  curriculum-validation:
+    uses: ./.github/workflows/curriculum-validation.yml
+  e2e:
+    uses: ./.github/workflows/e2e.yml
+  security:
+    uses: ./.github/workflows/security.yml
+  accessibility:
+    uses: ./.github/workflows/accessibility.yml
+  performance:
+    uses: ./.github/workflows/performance.yml
+  reference-validation:
+    uses: ./.github/workflows/reference-validation.yml
+  stage:
+    if: github.ref == 'refs/heads/main' && vars.ENABLE_VERCEL_DEPLOY == 'true'
+    needs: [ci, curriculum-validation, e2e, security, accessibility, performance, reference-validation]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: production
+    outputs:
+      url: ${{ steps.deploy.outputs.url }}
+    env:
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      VERCEL_CLI_VERSION: ${{ vars.VERCEL_CLI_VERSION }}
+    steps:
+      - name: Checkout exact commit (SHA-256 aware)
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          SOURCE_REF: ${{ github.ref }}
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
+          CHECKOUT_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          case "$EXPECTED_SHA" in
+            (*[!0-9a-f]*|'') echo "Invalid commit ID" >&2; exit 1;;
+          esac
+          case "${#EXPECTED_SHA}" in
+            64) format=sha256;;
+            40) format=sha1;;
+            *) echo "Unsupported commit ID length" >&2; exit 1;;
+          esac
+          git init --object-format="$format" .
+          test "$(git rev-parse --show-object-format)" = "$format"
+          git remote add origin "$REPOSITORY_URL"
+          auth="$(printf 'x-access-token:%s' "$CHECKOUT_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          fetch_exact() {
+            GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraheader \
+              GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" \
+              git -c protocol.version=2 fetch --no-tags --depth=1 origin "$1"
+          }
+          if ! fetch_exact "$EXPECTED_SHA"; then
+            git check-ref-format "$SOURCE_REF"
+            fetch_exact "$SOURCE_REF"
+          fi
+          test "$(git rev-parse FETCH_HEAD)" = "$EXPECTED_SHA"
+          unset auth CHECKOUT_TOKEN
+          git checkout --detach "$EXPECTED_SHA"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          echo "Verified $format checkout: $EXPECTED_SHA"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22' 
+      - name: Verify CLI deployment ownership
+        run: node -e 'const c=require("./vercel.json"); if(c.git?.deploymentEnabled!==false || c.outputDirectory!=="dist") process.exit(1)'
+      - run: node scripts/build-static.mjs
+      - name: Install reviewed CLI version
+        run: |
+          [[ "$VERCEL_CLI_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test -n "$VERCEL_ORG_ID" && test -n "$VERCEL_PROJECT_ID"
+          npm install --global --ignore-scripts "vercel@$VERCEL_CLI_VERSION"
+      - name: Pull production settings
+        run: vercel pull --yes --environment=production
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - run: vercel build --prod
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - id: deploy
+        run: |
+          set -euo pipefail
+          url=$(vercel deploy --prebuilt --prod --skip-domain --yes)
+          BASE_URL="$url" node scripts/validate-deploy-url.mjs
+          printf 'url=%s\n' "$url" >> "$GITHUB_OUTPUT"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+  candidate-smoke:
+    needs: stage
+    uses: ./.github/workflows/post-deployment.yml
+    with:
+      url: ${{ needs.stage.outputs.url }}
+      commit: ${{ github.sha }}
+    secrets:
+      bypass: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+  promote:
+    needs: [stage, candidate-smoke]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: production
+    env:
+      VERCEL_CLI_VERSION: ${{ vars.VERCEL_CLI_VERSION }}
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      BASE_URL: ${{ needs.stage.outputs.url }}
+    steps:
+      - name: Checkout exact commit (SHA-256 aware)
+        shell: bash
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+          SOURCE_REF: ${{ github.ref }}
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}.git
+          CHECKOUT_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          case "$EXPECTED_SHA" in
+            (*[!0-9a-f]*|'') echo "Invalid commit ID" >&2; exit 1;;
+          esac
+          case "${#EXPECTED_SHA}" in
+            64) format=sha256;;
+            40) format=sha1;;
+            *) echo "Unsupported commit ID length" >&2; exit 1;;
+          esac
+          git init --object-format="$format" .
+          test "$(git rev-parse --show-object-format)" = "$format"
+          git remote add origin "$REPOSITORY_URL"
+          auth="$(printf 'x-access-token:%s' "$CHECKOUT_TOKEN" | base64 -w0)"
+          echo "::add-mask::$auth"
+          fetch_exact() {
+            GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraheader \
+              GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth" \
+              git -c protocol.version=2 fetch --no-tags --depth=1 origin "$1"
+          }
+          if ! fetch_exact "$EXPECTED_SHA"; then
+            git check-ref-format "$SOURCE_REF"
+            fetch_exact "$SOURCE_REF"
+          fi
+          test "$(git rev-parse FETCH_HEAD)" = "$EXPECTED_SHA"
+          unset auth CHECKOUT_TOKEN
+          git checkout --detach "$EXPECTED_SHA"
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          echo "Verified $format checkout: $EXPECTED_SHA"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '22' 
+      - run: node scripts/validate-deploy-url.mjs
+      - run: |
+          [[ "$VERCEL_CLI_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          npm install --global --ignore-scripts "vercel@$VERCEL_CLI_VERSION"
+      - name: Promote verified candidate
+        run: vercel promote "$BASE_URL" --yes
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - name: Verify production domain
+        run: node scripts/smoke.mjs
+        env:
+          BASE_URL: ${{ vars.PRODUCTION_URL }}
+          EXPECTED_COMMIT: ${{ github.sha }}
+          ALLOW_PRODUCTION_HOST: ${{ vars.PRODUCTION_URL }}

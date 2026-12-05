@@ -1,0 +1,8 @@
+const frame=(title,rows,columns,tone='normal')=>({title,rows,columns,tone});
+const result=(frames,metrics)=>({frames,metrics});
+const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
+const corr=(a,b)=>{if(a.length!==b.length||!a.length)throw Error('Equal nonempty vectors required');const x=mean(a),y=mean(b);let n=0,d=0,e=0;for(let i=0;i<a.length;i++){n+=(a[i]-x)*(b[i]-y);d+=(a[i]-x)**2;e+=(b[i]-y)**2}return d&&e?n/Math.sqrt(d*e):0};
+const hash=s=>{let h=2166136261;for(const c of s){h=Math.imul(h^c.charCodeAt(0),16777619)}return (h>>>0).toString(16).padStart(8,'0')};
+export const defaults={"records": [{"id": "A", "amount": 120, "currency": "INR"}, {"id": "B", "amount": -4, "currency": "USD"}, {"id": "A", "amount": 50, "currency": "INR"}, {"id": "C", "amount": 80, "currency": "USD"}], "maxReject": 0.25};
+export const visual="grid";
+export function run(p=defaults){const seen=new Set(), good=[],bad=[]; const rows=p.records;const frames=[frame('Incoming records',rows.map(r=>[r.id,r.amount,r.currency]),['ID','Amount','Currency'])];for(const r of rows){const reasons=[];if(!r.id||seen.has(r.id))reasons.push('missing/duplicate ID');if(typeof r.amount!=='number'||!Number.isFinite(r.amount)||r.amount<0)reasons.push('amount');if(!['INR','USD'].includes(r.currency))reasons.push('currency');if(reasons.length)bad.push([r.id,reasons.join(', ')]);else{seen.add(r.id);good.push([r.id,r.amount,r.currency])}}frames.push(frame('Quarantine',bad,['ID','Violation'],'reject'),frame('Accepted partition',good,['ID','Amount','Currency'],'accept'));return result(frames,{accepted:good.length,rejected:bad.length,gate:bad.length/Math.max(1,rows.length)<=p.maxReject?'publish':'block'});}

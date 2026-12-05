@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "online-offline",
   "topic": "Feature stores",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Stale requests out of 10000: "+String(v*100);
+c.sections.splice(1,0,{"title": "Freshness and parity", "text": "Measure feature age at request time separately from serving latency. Materialization lag reflects how far ingestion and synchronization trail source availability. A fast lookup can return stale values. Compare periodic batch updates with streaming updates, and monitor key coverage, hot-key load, offline/online parity and eviction. A fallback must be compatible with training semantics. The lab assumes all requests occur after the chosen sync time."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://github.com/feast-dev/feast/blob/master/docs/getting-started/concepts/data-ingestion.md"];
 export default c;

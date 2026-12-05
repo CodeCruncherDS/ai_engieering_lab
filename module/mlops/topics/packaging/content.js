@@ -4,9 +4,12 @@ export default {
   "concepts": [
     "ONNX",
     "wheels",
-    "containers"
+    "containers",
+    "serialization",
+    "model signatures",
+    "dependency management"
   ],
-  "explanation": "Package inference code, weights and dependencies together. ONNX provides a portable graph where supported; wheels distribute Python code; containers isolate environments.",
+  "explanation": "Package executable model artifacts with compatible graphs, Python wheels and container layers. Verify model state, signature compatibility, artifact provenance and resolved dependencies before serving.",
   "reference": "https://ml-ops.org/",
-  "status": "section-level"
+  "status": "batch-two-refined"
 };

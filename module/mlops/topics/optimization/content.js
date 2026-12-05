@@ -3,9 +3,13 @@ export default {
   "title": "Optimization",
   "concepts": [
     "autoscaling",
-    "FinOps"
+    "FinOps",
+    "GPU utilization",
+    "spot instances",
+    "workload optimization",
+    "cost attribution"
   ],
-  "explanation": "Scale using measured demand and service objectives. Track cost per successful prediction rather than only infrastructure utilization.",
+  "explanation": "Optimize useful throughput and unit cost through measured resource use, stabilized scaling, interruption-aware training and transparent cost allocation.",
   "reference": "https://ml-ops.org/",
-  "status": "section-level"
+  "status": "batch-five-refined"
 };

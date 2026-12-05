@@ -4,9 +4,11 @@ export default {
   "concepts": [
     "versions",
     "aliases",
-    "promotion"
+    "promotion",
+    "rollback",
+    "registry governance"
   ],
-  "explanation": "Register immutable model versions and move aliases after validation. Keep prior targets for rollback and audit the promotion.",
+  "explanation": "Maintain immutable version identities, resolve mutable aliases, enforce promotion gates and independent authorization, reconcile rollback with serving state, and connect evidence to governed model namespaces.",
   "reference": "https://ml-ops.org/",
-  "status": "section-level"
+  "status": "batch-two-refined"
 };

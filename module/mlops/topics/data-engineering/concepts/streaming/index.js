@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "streaming",
   "topic": "Data engineering",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Late events in 10000: "+String(v*100);
+c.sections.splice(1,0,{"title": "Event time and operational trade-offs", "text": "Windowing determines which events aggregate together; watermarks indicate progress, not certainty about every future arrival. Bounded out-of-orderness delays final output in exchange for handling disorder. Allowed lateness and state retention are separate settings. A late side output can be reconciled offline. Backpressure grows when input rate exceeds service rate; monitor queue lag and checkpoint duration. The example uses a single stream, fixed tumbling windows, and zero allowed lateness after window closure."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/event-time/generating_watermarks/"];
 export default c;

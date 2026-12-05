@@ -1,3 +1,5 @@
+import {run,defaults,visual} from './experiment/model.js';
+import {sequences} from './learn/sequences.js';
 const c={
   "id": "selection",
   "topic": "Feature engineering",
@@ -69,4 +71,8 @@ const c={
   ]
 };
 c.experiment.calculate=v=>"Selected from 100 features: "+String(v);
+c.sections.splice(1,0,{"title": "Selection and validation", "text": "Pearson correlation measures linear association; absolute magnitude ignores sign and does not detect nonlinear interactions. Constant vectors have undefined correlation; the toy ranking assigns them zero. Compare univariate filters, recursive elimination and embedded regularization inside nested or chronological validation. A strongly correlated duplicate may add no incremental value. Evaluate predictive performance, fairness, acquisition latency and stability rather than treating a correlation threshold as model quality."});
+let sequence=0;for(const section of c.sections){if(section.animation)section.animation={...section.animation,...sequences[sequence++]};}
+c.experiment={...c.experiment,run,defaults,visual};
+c.references=["https://scikit-learn.org/stable/modules/feature_selection.html"];
 export default c;

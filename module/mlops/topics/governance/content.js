@@ -4,9 +4,13 @@ export default {
   "concepts": [
     "model cards",
     "approvals",
-    "audit"
+    "audit",
+    "model lineage",
+    "risk assessment",
+    "compliance evidence",
+    "reproducibility"
   ],
-  "explanation": "Record intended use, limitations, approvals and lineage. Audit access and changes; model cards are documentation, not a substitute for controls.",
+  "explanation": "Bind model documentation, approvals, audit records, lineage, residual risk, compliance evidence and reproducibility to immutable releases.",
   "reference": "https://ml-ops.org/",
-  "status": "section-level"
+  "status": "batch-four-refined"
 };

@@ -5,9 +5,12 @@ export default {
     "canary",
     "shadow",
     "blue-green",
-    "champion-challenger"
+    "champion-challenger",
+    "rolling deployment",
+    "traffic routing",
+    "automated rollback"
   ],
-  "explanation": "Canary sends a fraction of traffic to a candidate; shadow duplicates requests without serving candidate responses; blue-green switches environments.",
+  "explanation": "Control model exposure with canary, shadow, blue-green, paired evaluation, rolling updates, weighted routing and reconciled rollback.",
   "reference": "https://ml-ops.org/",
-  "status": "section-level"
+  "status": "batch-three-refined"
 };

@@ -48,7 +48,9 @@ export default {
       "title": "Experimentation",
       "concepts": [
         "reproducibility",
-        "hyperparameters"
+        "hyperparameters",
+        "experiment tracking",
+        "cross-validation"
       ]
     },
     {
@@ -56,7 +58,9 @@ export default {
       "concepts": [
         "scheduled",
         "incremental",
-        "distributed"
+        "distributed",
+        "checkpointing",
+        "early stopping"
       ]
     },
     {
@@ -74,7 +78,10 @@ export default {
       "concepts": [
         "ONNX",
         "wheels",
-        "containers"
+        "containers",
+        "serialization",
+        "model signatures",
+        "dependency management"
       ]
     },
     {
@@ -82,7 +89,9 @@ export default {
       "concepts": [
         "versions",
         "aliases",
-        "promotion"
+        "promotion",
+        "rollback",
+        "registry governance"
       ]
     },
     {
@@ -91,7 +100,10 @@ export default {
         "batch",
         "online",
         "async",
-        "edge"
+        "edge",
+        "dynamic batching",
+        "inference optimization",
+        "multi-model serving"
       ]
     },
     {
@@ -100,7 +112,10 @@ export default {
         "canary",
         "shadow",
         "blue-green",
-        "champion-challenger"
+        "champion-challenger",
+        "rolling deployment",
+        "traffic routing",
+        "automated rollback"
       ]
     },
     {
@@ -108,7 +123,10 @@ export default {
       "concepts": [
         "integration",
         "delivery",
-        "training"
+        "training",
+        "quality gates",
+        "artifact promotion",
+        "retraining triggers"
       ]
     },
     {
@@ -116,7 +134,13 @@ export default {
       "concepts": [
         "data drift",
         "concept drift",
-        "prediction drift"
+        "prediction drift",
+        "PSI",
+        "KS test",
+        "Jensen–Shannon divergence",
+        "delayed labels",
+        "performance degradation",
+        "monitoring windows"
       ]
     },
     {
@@ -125,14 +149,24 @@ export default {
         "logs",
         "metrics",
         "traces",
-        "SLOs"
+        "SLOs",
+        "OpenTelemetry",
+        "alerting",
+        "error budgets",
+        "root-cause analysis",
+        "ML-specific observability"
       ]
     },
     {
       "title": "Evaluation",
       "concepts": [
         "A/B testing",
-        "offline and online"
+        "offline and online",
+        "classification metrics",
+        "regression metrics",
+        "calibration",
+        "statistical significance",
+        "evaluation slicing"
       ]
     },
     {
@@ -141,7 +175,11 @@ export default {
         "Terraform",
         "Docker",
         "Kubernetes",
-        "serverless"
+        "serverless",
+        "GPU scheduling",
+        "resource quotas",
+        "capacity planning",
+        "infrastructure isolation"
       ]
     },
     {
@@ -150,7 +188,11 @@ export default {
         "IAM",
         "RBAC",
         "secrets",
-        "supply chain"
+        "supply chain",
+        "workload identity federation",
+        "network policies",
+        "artifact integrity",
+        "encryption"
       ]
     },
     {
@@ -158,7 +200,11 @@ export default {
       "concepts": [
         "model cards",
         "approvals",
-        "audit"
+        "audit",
+        "model lineage",
+        "risk assessment",
+        "compliance evidence",
+        "reproducibility"
       ]
     },
     {
@@ -167,7 +213,8 @@ export default {
         "SageMaker",
         "Vertex AI",
         "Azure ML",
-        "Databricks"
+        "Databricks",
+        "cross-cloud architecture comparison"
       ]
     },
     {
@@ -175,14 +222,22 @@ export default {
       "concepts": [
         "retries",
         "idempotency",
-        "disaster recovery"
+        "disaster recovery",
+        "circuit breakers",
+        "fault tolerance",
+        "graceful degradation",
+        "chaos engineering"
       ]
     },
     {
       "title": "Optimization",
       "concepts": [
         "autoscaling",
-        "FinOps"
+        "FinOps",
+        "GPU utilization",
+        "spot instances",
+        "workload optimization",
+        "cost attribution"
       ]
     },
     {
@@ -190,7 +245,11 @@ export default {
       "concepts": [
         "GitOps",
         "policy as code",
-        "remediation"
+        "remediation",
+        "AIOps",
+        "self-healing pipelines",
+        "adaptive retraining",
+        "automated governance"
       ]
     }
   ]

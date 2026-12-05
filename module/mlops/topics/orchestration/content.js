@@ -8,7 +8,7 @@ export default {
     "Dagster",
     "Argo"
   ],
-  "explanation": "Represent tasks as a dependency graph with retries and persisted outputs. Airflow, Kubeflow, Prefect, Dagster and Argo differ in execution and scheduling models.",
+  "explanation": "Compare task-driven, container-native, dynamic-flow and asset-oriented systems through Airflow, Kubeflow Pipelines, Prefect, Dagster and Argo. Model scheduling, cache identity, partitions, retries and resource admission.",
   "reference": "https://ml-ops.org/",
-  "status": "section-level"
+  "status": "batch-two-refined"
 };
