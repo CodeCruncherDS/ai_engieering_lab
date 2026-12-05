@@ -70,7 +70,7 @@ jobs:
           tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -C dist -cf - . | gzip -n > release/site.tar.gz
           (cd release && sha256sum site.tar.gz > SHA256SUMS)
           printf '%s\n' "$GITHUB_SHA" > release/commit.txt
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: validated-site-${{ github.sha }}
           path: release/
