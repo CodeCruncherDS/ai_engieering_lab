@@ -12,16 +12,16 @@ const curriculum=[c0,c1,c2,c3,c4,c5,c6,c7,c8,c9];
 let trainingConceptPage,mountTrainingConcept,dataConceptPage,mountDataExplainers,mountDataExperiment,scene,foundations,labs,extraLabs,sections,cases,lessonCatalog,lessonPage,mlopsConcepts,conceptPage,mountExplainers;
 let conceptPromise;
 const domainLoaders={
-  'mlops':()=>Promise.all([import('../module/mlops/lesson-index.js'),import('../module/mlops/labs.js'),import('../module/mlops/case-study.js')]).then(([l,b,c])=>({default:{sections:l.default,lessons:l.lessons,primary:b.primary,additional:b.additional,caseStudy:c.default}})),
-  'llmops':()=>import('../module/llmops/index.js'),
-  'rag':()=>import('../module/rag/index.js'),
-  'agentic-ai':()=>import('../module/agentic-ai/index.js'),
-  'kubernetes':()=>import('../module/kubernetes/index.js'),
-  'fine-tuning':()=>import('../module/fine-tuning/index.js'),
-  'mlflow':()=>import('../module/mlflow/index.js'),
-  'transformers':()=>import('../module/transformers/index.js'),
-  'distributed-training':()=>import('../module/distributed-training/index.js'),
-  'vector-databases':()=>import('../module/vector-databases/index.js')
+  [c0.id]:()=>Promise.all([import('../module/mlops/lesson-index.js'),import('../module/mlops/labs.js'),import('../module/mlops/case-study.js')]).then(([l,b,c])=>({default:{sections:l.default,lessons:l.lessons,primary:b.primary,additional:b.additional,caseStudy:c.default}})),
+  [c1.id]:()=>import('../module/llmops/index.js'),
+  [c2.id]:()=>import('../module/rag/index.js'),
+  [c3.id]:()=>import('../module/agentic-ai/index.js'),
+  [c4.id]:()=>import('../module/kubernetes/index.js'),
+  [c5.id]:()=>import('../module/fine-tuning/index.js'),
+  [c6.id]:()=>import('../module/mlflow/index.js'),
+  [c7.id]:()=>import('../module/transformers/index.js'),
+  [c8.id]:()=>import('../module/distributed-training/index.js'),
+  [c9.id]:()=>import('../module/vector-databases/index.js')
 };
 const domainPromises=new Map();
 function loadRegistry(id){if(!domainPromises.has(id))domainPromises.set(id,Promise.all([domainLoaders[id](),import('../module/common/layouts/lesson.js'),import('../module/common/animation/scene.js')]).then(([r,l,a])=>{const m=r.default;return {primary:m.primary,additional:m.additional,sections:m.sections,caseStudy:m.caseStudy,lessons:m.lessons||[],lessonPage:l.lessonPage,scene:a.scene};}).catch(error=>{domainPromises.delete(id);throw error;}));return domainPromises.get(id);}
