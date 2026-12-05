@@ -1,0 +1,5 @@
+import {readdirSync,readFileSync,existsSync,statSync} from 'node:fs';
+import {join,dirname,resolve} from 'node:path';
+import {spawnSync} from 'node:child_process';
+export function walk(dir){return readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?walk(join(dir,e.name)):e.isFile()?[join(dir,e.name)]:[])}
+const root=process.cwd();let n=0;for(const file of ['app','config','module','tests','scripts'].filter(existsSync).flatMap(walk).filter(f=>/\.(?:m?js|cjs)$/.test(f))){const result=spawnSync(process.execPath,['--check',file],{encoding:'utf8'});if(result.status!==0)throw Error(result.stderr||file);const s=readFileSync(file,'utf8');for(const m of s.matchAll(/^\s*(?:import|export)\s+(?:[^;\n]*?\s+from\s+)?['"](\.[^'"]+)['"]/gm)){const target=resolve(dirname(file),m[1]);if(!existsSync(target)||!statSync(target).isFile())throw Error(`${file}: missing ${m[1]}`)}n++}if(existsSync('index.html'))for(const m of readFileSync('index.html','utf8').matchAll(/(?:src|href)="([^"#]+)"/g)){if(!/^(?:https?:|data:)/.test(m[1])&&!existsSync(resolve(root,m[1])))throw Error('Missing asset: '+m[1])}console.log(`Checked ${n} JavaScript files and entry assets`);

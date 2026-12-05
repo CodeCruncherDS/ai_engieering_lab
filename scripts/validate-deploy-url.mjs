@@ -1,0 +1,2 @@
+export function validateUrl(s,allowed){const u=new URL(s);if(u.protocol!=='https:'||u.username||u.password||u.port||u.pathname!=='/'||u.search||u.hash||(!u.hostname.endsWith('.vercel.app')&&(!allowed||u.origin!==new URL(allowed).origin)))throw Error('Invalid deployment origin');return u.origin;}
+if(process.argv[1]?.endsWith('validate-deploy-url.mjs'))validateUrl(process.env.BASE_URL,process.env.ALLOW_PRODUCTION_HOST);
