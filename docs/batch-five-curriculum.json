@@ -1,0 +1,97 @@
+[
+  {
+    "topic": "reliability",
+    "concepts": [
+      {
+        "id": "retries-backoff",
+        "curriculumName": "retries"
+      },
+      {
+        "id": "idempotency",
+        "curriculumName": "idempotency"
+      },
+      {
+        "id": "disaster-recovery",
+        "curriculumName": "disaster recovery"
+      },
+      {
+        "id": "circuit-breaker",
+        "curriculumName": "circuit breakers"
+      },
+      {
+        "id": "fault-tolerance",
+        "curriculumName": "fault tolerance"
+      },
+      {
+        "id": "graceful-degradation",
+        "curriculumName": "graceful degradation"
+      },
+      {
+        "id": "chaos-engineering",
+        "curriculumName": "chaos engineering"
+      }
+    ]
+  },
+  {
+    "topic": "optimization",
+    "concepts": [
+      {
+        "id": "autoscaling",
+        "curriculumName": "autoscaling"
+      },
+      {
+        "id": "finops",
+        "curriculumName": "FinOps"
+      },
+      {
+        "id": "gpu-utilization",
+        "curriculumName": "GPU utilization"
+      },
+      {
+        "id": "spot-instances",
+        "curriculumName": "spot instances"
+      },
+      {
+        "id": "workload-optimization",
+        "curriculumName": "workload optimization"
+      },
+      {
+        "id": "cost-attribution",
+        "curriculumName": "cost attribution"
+      }
+    ]
+  },
+  {
+    "topic": "emerging",
+    "concepts": [
+      {
+        "id": "gitops",
+        "curriculumName": "GitOps"
+      },
+      {
+        "id": "policy-as-code",
+        "curriculumName": "policy as code"
+      },
+      {
+        "id": "automated-remediation",
+        "curriculumName": "remediation"
+      },
+      {
+        "id": "aiops",
+        "curriculumName": "AIOps"
+      },
+      {
+        "id": "self-healing-pipelines",
+        "curriculumName": "self-healing pipelines"
+      },
+      {
+        "id": "adaptive-retraining",
+        "curriculumName": "adaptive retraining"
+      },
+      {
+        "id": "automated-governance",
+        "curriculumName": "automated governance"
+      }
+    ]
+  }
+]

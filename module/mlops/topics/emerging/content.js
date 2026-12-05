@@ -4,9 +4,13 @@ export default {
   "concepts": [
     "GitOps",
     "policy as code",
-    "remediation"
+    "remediation",
+    "AIOps",
+    "self-healing pipelines",
+    "adaptive retraining",
+    "automated governance"
   ],
-  "explanation": "GitOps reconciles declared state from version control; policy as code evaluates changes automatically. Remediation needs bounded actions and rollback.",
+  "explanation": "Reconcile declarative state, evaluate policy and governance evidence, bound automated remediation, triage anomalies and admit retraining candidates using measurable evidence.",
   "reference": "https://ml-ops.org/",
-  "status": "section-level"
+  "status": "batch-five-refined"
 };

@@ -222,14 +222,22 @@ export default {
       "concepts": [
         "retries",
         "idempotency",
-        "disaster recovery"
+        "disaster recovery",
+        "circuit breakers",
+        "fault tolerance",
+        "graceful degradation",
+        "chaos engineering"
       ]
     },
     {
       "title": "Optimization",
       "concepts": [
         "autoscaling",
-        "FinOps"
+        "FinOps",
+        "GPU utilization",
+        "spot instances",
+        "workload optimization",
+        "cost attribution"
       ]
     },
     {
@@ -237,7 +245,11 @@ export default {
       "concepts": [
         "GitOps",
         "policy as code",
-        "remediation"
+        "remediation",
+        "AIOps",
+        "self-healing pipelines",
+        "adaptive retraining",
+        "automated governance"
       ]
     }
   ]

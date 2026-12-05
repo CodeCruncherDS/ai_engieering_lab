@@ -1,0 +1,13 @@
+{
+  "sre": "https://sre.google/sre-book/addressing-cascading-failures/",
+  "aws": "https://docs.aws.amazon.com/wellarchitected/2022-03-31/framework/rel_mitigate_interaction_failure_limit_retries.html",
+  "rel": "https://docs.cloud.google.com/architecture/framework/perspectives/ai-ml/reliability",
+  "hpa": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/",
+  "spot": "https://docs.aws.amazon.com/batch/latest/userguide/bestpractice6.html",
+  "ml": "https://docs.cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning/",
+  "energy": "https://docs.cloud.google.com/architecture/framework/sustainability/ai-ml-energy-efficiency/",
+  "budget": "https://sre.google/workbook/error-budget-policy/",
+  "git": "https://opengitops.dev/",
+  "opa": "https://www.openpolicyagent.org/docs/",
+  "fin": "https://www.finops.org/framework/"
+}
